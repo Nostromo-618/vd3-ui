@@ -1,0 +1,568 @@
+/**
+ * Vanduo Framework - Modals
+ * Modal dialog component
+ */
+
+:root {
+  /* Modal Colors */
+  --vd-modal-bg: var(--vd-color-white);
+  --vd-modal-backdrop-bg: rgba(0, 0, 0, 0.5);
+  --vd-modal-border-color: var(--vd-border-color);
+  
+  /* Modal Spacing (Fibonacci: 21px) */
+  --vd-modal-padding: 1.3125rem;
+  --vd-modal-header-padding: 1.3125rem;
+  --vd-modal-body-padding: 1.3125rem;
+  --vd-modal-footer-padding: 1.3125rem;
+  --vd-modal-viewport-margin: var(--vd-space-fib-21, 1.3125rem);
+
+  /* Modal Golden Ratio & Viewport Bounds */
+  --vd-modal-golden-ratio: 1.618034;
+  --vd-modal-max-height: min(
+    95dvh,
+    calc(100dvh - (2 * min(var(--vd-modal-viewport-margin), 2.5dvh)))
+  );
+
+  /* Modal Sizes (Fibonacci widths + 2xl 95% viewport golden) */
+  --vd-modal-width-sm: 377px;   /* fib(14), golden height 233px */
+  --vd-modal-width: 610px;      /* fib(15), golden height 377px */
+  --vd-modal-width-lg: 987px;   /* fib(16), golden height 610px */
+  --vd-modal-width-xl: 1280px;  /* extra-large */
+  --vd-modal-width-2xl: min(95dvw, calc(95dvh * var(--vd-modal-golden-ratio)));
+  
+  /* Modal Z-index */
+  --vd-modal-z-index: 1050;
+  --vd-modal-backdrop-z-index: 1040;
+  
+  /* Modal Transitions (Fibonacci motion system) */
+  --vd-modal-enter-duration: var(--vd-duration-233);
+  --vd-modal-leave-duration: var(--vd-duration-144);
+  --vd-modal-transition: opacity var(--vd-modal-enter-duration) var(--vd-ease-out);
+  --vd-modal-dialog-transition: transform var(--vd-modal-enter-duration) var(--vd-ease-out);
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --vd-modal-bg: var(--vd-bg-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --vd-modal-bg: var(--vd-bg-secondary);
+  }
+}
+
+/* Modal Backdrop */
+.vd-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--vd-modal-backdrop-z-index);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: var(--vd-modal-backdrop-bg);
+  opacity: 0;
+  transition: var(--vd-modal-transition);
+  pointer-events: none;
+}
+
+.vd-modal-backdrop.vd-modal-glass-backdrop {
+  /* Soft wash — keep the page/Surface readable under frost, not a black plate */
+  background-color: color-mix(
+    in srgb,
+    var(--vd-bg-primary) 28%,
+    rgba(12, 18, 32, 0.22)
+  );
+  backdrop-filter: blur(calc(var(--vd-glass-blur) * 0.55))
+    saturate(calc(var(--vd-glass-saturate) * 0.85));
+  -webkit-backdrop-filter: blur(calc(var(--vd-glass-blur) * 0.55))
+    saturate(calc(var(--vd-glass-saturate) * 0.85));
+}
+
+.vd-modal-backdrop.is-visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Base Modal */
+.vd-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--vd-modal-z-index);
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: min(var(--vd-modal-viewport-margin), 2.5dvh)
+    min(var(--vd-modal-viewport-margin), 2.5dvw);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: 0;
+  opacity: 0;
+  transition: var(--vd-modal-transition);
+  --vd-modal-dialog-max-width: var(--vd-modal-width);
+}
+
+.vd-modal.is-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+
+/* Modal Dialog */
+.vd-modal-dialog {
+  position: relative;
+  width: min(
+    calc(100dvw - (2 * min(var(--vd-modal-viewport-margin), 2.5dvw))),
+    var(--vd-modal-dialog-max-width)
+  );
+  margin: auto;
+  max-width: var(--vd-modal-dialog-max-width);
+  max-height: var(--vd-modal-max-height);
+  pointer-events: none;
+  transform: scale(0.95);
+  transition: var(--vd-modal-dialog-transition);
+  z-index: 1060;
+}
+
+.vd-modal.is-open .vd-modal-dialog {
+  transform: scale(1);
+}
+
+/* Modal Content */
+.vd-modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: auto;
+  background-color: var(--vd-modal-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--vd-modal-border-color);
+  border-radius: var(--vd-btn-border-radius-lg);
+  box-shadow: var(--vd-shadow-2xl);
+  outline: 0;
+}
+
+.vd-modal-glass .vd-modal-content {
+  background: rgba(255, 255, 255, var(--vd-glass-bg-opacity));
+  border-color: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+  box-shadow: var(--vd-glass-shadow);
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Modal Header */
+.vd-modal-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--vd-modal-header-padding);
+  border-bottom: 1px solid var(--vd-modal-border-color);
+  border-top-left-radius: calc(var(--vd-btn-border-radius-lg) - 1px);
+  border-top-right-radius: calc(var(--vd-btn-border-radius-lg) - 1px);
+}
+
+.vd-modal-title {
+  margin-bottom: 0;
+  line-height: var(--vd-line-height-normal);
+  font-size: var(--vd-font-size-xl);
+  font-weight: var(--vd-font-weight-semibold);
+  color: var(--vd-text-primary);
+}
+
+/* Modal Close Button */
+.vd-modal-close {
+  padding: 0.5rem;
+  margin: -0.5rem -0.5rem -0.5rem auto;
+  background: transparent;
+  border: 0;
+  border-radius: var(--vd-btn-border-radius);
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: var(--vd-font-weight-bold);
+  line-height: 1;
+  color: var(--vd-text-secondary);
+  text-shadow: 0 1px 0 var(--vd-color-white);
+  transition: var(--vd-transition-opacity);
+  user-select: none;
+}
+
+.vd-modal-close:hover,
+.vd-modal-close:focus {
+  color: var(--vd-text-primary);
+  text-decoration: none;
+  opacity: 0.75;
+  outline: none;
+}
+
+.vd-modal-close:focus {
+  outline: 2px solid var(--vd-input-focus-border-color);
+  outline-offset: 2px;
+}
+
+/* Modal Body */
+.vd-modal-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--vd-modal-body-padding);
+}
+
+/* Modal Footer */
+.vd-modal-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding: var(--vd-modal-footer-padding);
+  border-top: 1px solid var(--vd-modal-border-color);
+  border-bottom-left-radius: calc(var(--vd-btn-border-radius-lg) - 1px);
+  border-bottom-right-radius: calc(var(--vd-btn-border-radius-lg) - 1px);
+  gap: 0.5rem;
+}
+
+.vd-modal-footer > * {
+  margin: 0;
+}
+
+/* Modal Sizes */
+.vd-modal-dialog.vd-modal-sm,
+.vd-modal-sm .vd-modal-dialog {
+  --vd-modal-dialog-max-width: var(--vd-modal-width-sm);
+}
+
+.vd-modal-dialog.vd-modal-lg,
+.vd-modal-lg .vd-modal-dialog {
+  --vd-modal-dialog-max-width: var(--vd-modal-width-lg);
+}
+
+.vd-modal-dialog.vd-modal-xl,
+.vd-modal-xl .vd-modal-dialog {
+  --vd-modal-dialog-max-width: var(--vd-modal-width-xl);
+}
+
+.vd-modal-dialog.vd-modal-2xl,
+.vd-modal-2xl .vd-modal-dialog {
+  --vd-modal-dialog-max-width: var(--vd-modal-width-2xl);
+}
+
+.vd-modal-fullscreen .vd-modal-dialog {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+
+.vd-modal-fullscreen .vd-modal-content {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Modal Positioning */
+.vd-modal-top .vd-modal-dialog {
+  margin-top: 0;
+  margin-bottom: auto;
+}
+
+.vd-modal-bottom .vd-modal-dialog {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* Modal Scrollable */
+.vd-modal-scrollable .vd-modal-body {
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+/* Modal Centered */
+.vd-modal-centered .vd-modal-dialog {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 3.5rem);
+}
+
+/* Responsive Behavior */
+@media (max-width: 575.98px) {
+  .vd-modal-dialog {
+    margin: 0.5rem;
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+  }
+  
+  .vd-modal-fullscreen-sm-down {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100%;
+    margin: 0;
+  }
+  
+  .vd-modal-fullscreen-sm-down .vd-modal-content {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* Modal Animation Variants */
+.vd-modal-fade .vd-modal-dialog {
+  transform: translateY(-50px);
+}
+
+.vd-modal.is-open.vd-modal-fade .vd-modal-dialog {
+  transform: translateY(0);
+}
+
+.vd-modal-zoom .vd-modal-dialog {
+  transform: scale(0.8);
+}
+
+.vd-modal.is-open.vd-modal-zoom .vd-modal-dialog {
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   @vanduo-oss/vue panel-based modal markup (additive; added in 1.6.1)
+   VdModal renders `.vd-modal.vd-modal-open > .vd-modal-backdrop +
+   .vd-modal-panel.vd-modal-panel-{sm|md|lg}` with header/body/footer directly
+   inside the panel (no .vd-modal-dialog / .vd-modal-content split, and the
+   backdrop carries no .is-visible state). These aliases style that DOM without
+   touching the legacy .is-open / .vd-modal-dialog / .vd-modal-content rules.
+   ========================================================================== */
+
+/* Container open state (mirror of .vd-modal.is-open) */
+.vd-modal.vd-modal-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+
+/* Backdrop becomes visible when the container is open (mirror of .is-visible) */
+.vd-modal-open .vd-modal-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Panel merges .vd-modal-dialog (sizing/positioning) + .vd-modal-content (box) */
+.vd-modal-panel {
+  --vd-modal-effective-width: min(
+    calc(100dvw - (2 * min(var(--vd-modal-viewport-margin), 2.5dvw))),
+    var(--vd-modal-dialog-max-width)
+  );
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--vd-modal-effective-width);
+  max-width: var(--vd-modal-dialog-max-width);
+  max-height: var(--vd-modal-max-height);
+  min-height: max(
+    var(--vd-modal-stable-min-height, 0px),
+    min(
+      var(--vd-modal-max-height),
+      calc(var(--vd-modal-effective-width) / var(--vd-modal-golden-ratio))
+    )
+  );
+  margin: auto;
+  overflow: hidden;
+  pointer-events: auto;
+  background-color: var(--vd-modal-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--vd-modal-border-color);
+  border-radius: var(--vd-btn-border-radius-lg);
+  box-shadow: var(--vd-shadow-2xl);
+  outline: 0;
+  transform: scale(0.95);
+  transition: var(--vd-modal-dialog-transition);
+  z-index: 1060;
+}
+
+.vd-modal.vd-modal-open .vd-modal-panel {
+  transform: scale(1);
+}
+
+/* Panel sizes (md = default width) */
+.vd-modal-panel-sm { --vd-modal-dialog-max-width: var(--vd-modal-width-sm); }
+.vd-modal-panel-md { --vd-modal-dialog-max-width: var(--vd-modal-width); }
+.vd-modal-panel-lg { --vd-modal-dialog-max-width: var(--vd-modal-width-lg); }
+.vd-modal-panel-xl { --vd-modal-dialog-max-width: var(--vd-modal-width-xl); }
+
+.vd-modal-panel-2xl {
+  --vd-modal-dialog-max-width: var(--vd-modal-width-2xl);
+  --vd-modal-max-height: 95dvh;
+  --vd-modal-effective-width: min(95dvw, calc(95dvh * var(--vd-modal-golden-ratio)));
+
+  min-height: max(
+    var(--vd-modal-stable-min-height, 0px),
+    min(95dvh, calc(95dvw / var(--vd-modal-golden-ratio)))
+  );
+}
+
+/* Customization opt-outs for Golden Ratio & Stable Tab Height */
+.vd-modal-auto-height .vd-modal-panel {
+  min-height: var(--vd-modal-stable-min-height, 0);
+}
+
+.vd-modal-dynamic-height .vd-modal-panel {
+  --vd-modal-stable-min-height: initial;
+}
+
+/* Glass variant — light frosted panel (Seemore), not dark opaque chrome */
+.vd-modal-glass {
+  --vd-glass-blur: 16px;
+  --vd-glass-saturate: 2.05;
+  --vd-glass-bg-opacity: 0.42;
+  --vd-glass-border-alpha: 0.4;
+  --vd-glass-highlight-alpha: 0.32;
+  --vd-glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.vd-modal-glass .vd-modal-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(255, 255, 255, var(--vd-glass-bg-opacity));
+  border-color: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+  box-shadow: var(--vd-glass-shadow);
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+  transform: translateZ(0) scale(0.95);
+}
+
+.vd-modal.vd-modal-open.vd-modal-glass .vd-modal-panel {
+  transform: translateZ(0) scale(1);
+}
+
+.vd-modal-glass .vd-modal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, var(--vd-glass-highlight-alpha)) 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vd-modal-glass .vd-modal-panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Vue <VdTransition name="fade"> enter/leave rules (override .vd-modal-open specificity) */
+.vd-modal.vd-modal-open.vd-fade-enter-from,
+.vd-modal.vd-modal-open.vd-fade-leave-to {
+  opacity: 0;
+}
+
+.vd-modal.vd-fade-enter-active {
+  transition: opacity var(--vd-transition-duration, var(--vd-modal-enter-duration))
+    var(--vd-ease-out);
+}
+
+.vd-modal.vd-fade-leave-active {
+  transition: opacity var(--vd-transition-duration, var(--vd-modal-leave-duration))
+    var(--vd-ease-in);
+  pointer-events: none;
+}
+
+.vd-modal.vd-modal-open.vd-fade-enter-from .vd-modal-panel,
+.vd-modal.vd-modal-open.vd-modal-glass.vd-fade-enter-from .vd-modal-panel {
+  transform: translateZ(0) scale(var(--vd-motion-scale-from, 0.95));
+}
+
+.vd-modal.vd-modal-open.vd-fade-leave-to .vd-modal-panel,
+.vd-modal.vd-modal-open.vd-modal-glass.vd-fade-leave-to .vd-modal-panel {
+  transform: translateZ(0)
+    scale(calc(1 - ((1 - var(--vd-motion-scale-from, 0.95)) * 0.4)));
+}
+
+.vd-modal.vd-fade-enter-active .vd-modal-panel {
+  transition: transform var(--vd-transition-duration, var(--vd-modal-enter-duration))
+    var(--vd-ease-out);
+}
+
+.vd-modal.vd-fade-leave-active .vd-modal-panel {
+  transition: transform var(--vd-transition-duration, var(--vd-modal-leave-duration))
+    var(--vd-ease-in);
+}
+
+[data-theme="dark"] .vd-modal-glass {
+  /* Keep a luminous frost wash on the root so inline --vd-glass-* overrides win */
+  --vd-glass-bg-opacity: 0.18;
+  --vd-glass-border-alpha: 0.34;
+}
+
+[data-theme="dark"] .vd-modal-glass .vd-modal-panel,
+[data-theme="dark"] .vd-modal-glass .vd-modal-content {
+  background: rgba(255, 255, 255, var(--vd-glass-bg-opacity));
+  border-color: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vd-modal-glass {
+    --vd-glass-bg-opacity: 0.18;
+    --vd-glass-border-alpha: 0.34;
+  }
+
+  :root:not([data-theme]) .vd-modal-glass .vd-modal-panel,
+  :root:not([data-theme]) .vd-modal-glass .vd-modal-content {
+    background: rgba(255, 255, 255, var(--vd-glass-bg-opacity));
+    border-color: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vd-modal-glass .vd-modal-panel,
+  .vd-modal-glass .vd-modal-content {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--vd-bg-primary) !important;
+    border-color: var(--vd-border-color);
+  }
+
+  .vd-modal-glass .vd-modal-panel::before {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .vd-modal {
+    --vd-modal-viewport-margin: 0.5rem;
+  }
+
+  .vd-modal-panel {
+    margin: auto;
+    width: var(--vd-modal-effective-width);
+    max-width: calc(100% - 1rem);
+  }
+}
+
+@media (max-width: 359.98px) {
+  .vd-modal-footer {
+    flex-wrap: wrap;
+  }
+}

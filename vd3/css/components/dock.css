@@ -1,0 +1,774 @@
+/**
+ * Vanduo Framework - Oola Dock
+ * Fat glass pill that morphs horizontal ↔ vertical through a square waypoint.
+ * Radius is dock-own (--vd-dock-radius) and is not --vd-radius-scale.
+ */
+
+:root {
+  --vd-dock-height: 5.4rem;
+  --vd-dock-inset: 1.3125rem; /* 21px fib */
+  --vd-dock-radius: 1.25rem;
+  --vd-dock-max-width: 1680px;
+  --vd-dock-morph-shrink: var(--vd-duration-slow, 377ms);
+  --vd-dock-morph-grow: var(--vd-duration-slower, 610ms);
+  --vd-dock-morph: var(--vd-dock-morph-shrink);
+  --vd-dock-morph-ease: var(--vd-ease-out, cubic-bezier(0.236, 1, 0.382, 1));
+  --vd-dock-content-fade: var(--vd-duration-fast, 144ms);
+  --vd-dock-content-in: var(--vd-duration-base, 233ms);
+  --vd-dock-z-index: 1000;
+  --vd-dock-brand-size: 2.025rem;
+  --vd-dock-brand-angle: 0deg;
+  --vd-dock-ink: var(--vd-text-primary);
+}
+
+@property --vd-dock-brand-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.vd-dock {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--vd-dock-radius);
+  color: var(--vd-text-primary);
+  transition:
+    width var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    height var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    min-height var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    max-width var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    left var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    right var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    top var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    bottom var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    transform var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    padding var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    gap var(--vd-dock-morph) var(--vd-dock-morph-ease),
+    flex-direction 0ms linear;
+}
+
+/* Beat .vd-glass { position: relative } (imported later, same specificity). */
+.vd-dock.vd-dock-fixed {
+  position: fixed;
+  z-index: var(--vd-dock-z-index);
+}
+
+.vd-dock.vd-dock-contained {
+  position: absolute;
+  z-index: 1;
+}
+
+.vd-dock-edge-bottom,
+.vd-dock-edge-top,
+.vd-dock-edge-left,
+.vd-dock-edge-right {
+  --vd-dock-edge: 1;
+}
+
+.vd-dock.is-horizontal {
+  --vd-dock-morph: var(--vd-dock-morph-grow);
+
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  transform: translateX(-50%);
+  flex-direction: row;
+  width: min(var(--vd-dock-max-width), calc(100% - 2 * var(--vd-dock-inset)));
+  max-width: none;
+  height: var(--vd-dock-height);
+  min-height: var(--vd-dock-height);
+  padding: 0.65rem 1.25rem;
+}
+
+.vd-dock-contained.is-horizontal {
+  left: var(--vd-dock-inset);
+  right: auto;
+  width: calc(100% - 2 * var(--vd-dock-inset));
+  transform: none;
+}
+
+.vd-dock.is-horizontal .vd-dock-nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.vd-dock.is-horizontal .vd-dock-actions {
+  margin-left: 0;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.vd-dock.is-square {
+  --vd-dock-morph: var(--vd-dock-morph-shrink);
+
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  transform: none;
+  flex-direction: row;
+  width: var(--vd-dock-height);
+  max-width: var(--vd-dock-height);
+  height: var(--vd-dock-height);
+  min-height: var(--vd-dock-height);
+  padding: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.vd-dock.is-vertical {
+  --vd-dock-morph: var(--vd-dock-morph-grow);
+
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  transform: none;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--vd-dock-height);
+  max-width: var(--vd-dock-height);
+  height: calc(100% - 2 * var(--vd-dock-inset));
+  min-height: 0;
+  max-height: calc(100% - 2 * var(--vd-dock-inset));
+  padding: 0.75rem 0.55rem;
+  gap: 0.55rem;
+}
+
+.vd-dock.is-vertical .vd-dock-nav,
+.vd-dock.is-vertical .vd-dock-actions {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  flex: 0 0 auto;
+}
+
+.vd-dock.is-vertical .vd-dock-nav {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vd-dock.is-vertical .vd-dock-links {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0.25rem;
+}
+
+.vd-dock.is-vertical .vd-dock-item {
+  min-width: 0;
+  width: 100%;
+  padding: 0.4rem 0.25rem;
+}
+
+.vd-dock.is-vertical .vd-dock-actions {
+  margin-left: 0;
+  margin-bottom: 0;
+  width: 100%;
+  justify-content: center;
+}
+
+.vd-dock.is-vertical .vd-dock-brand {
+  margin: 0;
+  max-width: 100%;
+  padding: 0.35rem 0.15rem;
+  white-space: normal;
+  justify-content: center;
+}
+
+.vd-dock-edge-top.is-horizontal {
+  top: var(--vd-dock-inset);
+  bottom: auto;
+  flex-direction: row-reverse;
+}
+
+.vd-dock-edge-right.is-vertical {
+  left: auto;
+  right: var(--vd-dock-inset);
+  flex-direction: column;
+}
+
+.vd-dock[class*="vd-dock-corner-"] {
+  transform: none;
+}
+
+.vd-dock.vd-dock-corner-bottom-left {
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+}
+
+.vd-dock.vd-dock-corner-top-left {
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: var(--vd-dock-inset);
+  bottom: auto;
+}
+
+.vd-dock.vd-dock-corner-top-right {
+  left: auto;
+  right: var(--vd-dock-inset);
+  top: var(--vd-dock-inset);
+  bottom: auto;
+}
+
+.vd-dock.vd-dock-corner-bottom-right {
+  left: auto;
+  right: var(--vd-dock-inset);
+  top: auto;
+  bottom: var(--vd-dock-inset);
+}
+
+.vd-dock-edge-top.is-square:not([class*="vd-dock-corner-"]),
+.vd-dock-edge-right.is-square:not([class*="vd-dock-corner-"]) {
+  left: auto;
+  right: var(--vd-dock-inset);
+  top: var(--vd-dock-inset);
+  bottom: auto;
+}
+
+/*
+ * Placement is the rest-geometry source of truth. A leftover is-vertical
+ * (or is-horizontal) class must not keep a bottom/top dock as a side rail.
+ * :not(.is-square, .is-morphing) leaves the morph waypoint on the pair's origin corner.
+ */
+.vd-dock.vd-dock-edge-bottom:not(.is-square, .is-morphing) {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  transform: translateX(-50%);
+  flex-direction: row;
+  width: min(var(--vd-dock-max-width), calc(100% - 2 * var(--vd-dock-inset)));
+  max-width: none;
+  height: var(--vd-dock-height);
+  min-height: var(--vd-dock-height);
+  max-height: var(--vd-dock-height);
+}
+
+.vd-dock.vd-dock-brand-consistent.vd-dock-edge-top:not(.is-square) {
+  flex-direction: row;
+}
+
+.vd-dock.vd-dock-brand-consistent.vd-dock-edge-right:not(.is-square) {
+  flex-direction: column-reverse;
+}
+
+.vd-dock.vd-dock-edge-top:not(.is-square, .is-morphing) {
+  left: 50%;
+  right: auto;
+  top: var(--vd-dock-inset);
+  bottom: auto;
+  transform: translateX(-50%);
+  flex-direction: row-reverse;
+  width: min(var(--vd-dock-max-width), calc(100% - 2 * var(--vd-dock-inset)));
+  max-width: none;
+  height: var(--vd-dock-height);
+  min-height: var(--vd-dock-height);
+  max-height: var(--vd-dock-height);
+}
+
+.vd-dock.vd-dock-edge-left:not(.is-square, .is-morphing) {
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  transform: none;
+  flex-direction: column-reverse;
+  width: var(--vd-dock-height);
+  max-width: var(--vd-dock-height);
+  height: calc(100% - 2 * var(--vd-dock-inset));
+  min-height: 0;
+  max-height: calc(100% - 2 * var(--vd-dock-inset));
+}
+
+.vd-dock.vd-dock-edge-right:not(.is-square, .is-morphing) {
+  left: auto;
+  right: var(--vd-dock-inset);
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  transform: none;
+  flex-direction: column;
+  width: var(--vd-dock-height);
+  max-width: var(--vd-dock-height);
+  height: calc(100% - 2 * var(--vd-dock-inset));
+  min-height: 0;
+  max-height: calc(100% - 2 * var(--vd-dock-inset));
+}
+
+.vd-dock-contained.vd-dock-edge-bottom:not(.is-square, .is-morphing) {
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  width: calc(100% - 2 * var(--vd-dock-inset));
+  transform: none;
+}
+
+.vd-dock-contained.vd-dock-edge-top:not(.is-square, .is-morphing) {
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: var(--vd-dock-inset);
+  bottom: auto;
+  width: calc(100% - 2 * var(--vd-dock-inset));
+  transform: none;
+}
+
+.vd-dock-contained.vd-dock-edge-left:not(.is-square, .is-morphing) {
+  left: var(--vd-dock-inset);
+  right: auto;
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  height: calc(100% - 2 * var(--vd-dock-inset));
+  min-height: 0;
+  max-height: none;
+  transform: none;
+}
+
+.vd-dock-contained.vd-dock-edge-right:not(.is-square, .is-morphing) {
+  left: auto;
+  right: var(--vd-dock-inset);
+  top: auto;
+  bottom: var(--vd-dock-inset);
+  height: calc(100% - 2 * var(--vd-dock-inset));
+  min-height: 0;
+  max-height: none;
+  transform: none;
+}
+
+.vd-dock-nav,
+.vd-dock-actions {
+  transition:
+    opacity var(--vd-dock-content-in) var(--vd-ease-out, cubic-bezier(0, 0, 0.2, 1)) var(--vd-duration-144, 144ms),
+    transform var(--vd-dock-content-in) var(--vd-ease-out, cubic-bezier(0, 0, 0.2, 1)) var(--vd-duration-144, 144ms);
+}
+
+.vd-dock.is-square .vd-dock-nav,
+.vd-dock.is-square .vd-dock-actions {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  min-width: 0;
+  min-height: 0;
+  max-width: 0;
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  flex: 0 0 0;
+  transform: scale(var(--vd-motion-scale-sm, 0.96));
+  transition:
+    opacity var(--vd-dock-content-fade) var(--vd-ease-out, cubic-bezier(0, 0, 0.2, 1)),
+    transform var(--vd-dock-content-fade) var(--vd-ease-out, cubic-bezier(0, 0, 0.2, 1)),
+    width 0ms linear var(--vd-dock-content-fade),
+    height 0ms linear var(--vd-dock-content-fade),
+    visibility 0ms linear var(--vd-dock-content-fade);
+}
+
+.vd-dock.is-square .vd-dock-brand {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.vd-dock-nav {
+  position: relative;
+}
+
+.vd-dock-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vd-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.vd-dock-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0.15rem 0.35rem;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  white-space: nowrap;
+  line-height: 1;
+  user-select: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0.75rem;
+  flex-shrink: 0;
+}
+
+.vd-dock-brand:hover:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 0.92;
+}
+
+.vd-dock-brand:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.vd-dock-brand:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--vd-text-primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.vd-dock-brand:disabled,
+.vd-dock-brand[aria-disabled="true"] {
+  cursor: default;
+  opacity: 1;
+}
+
+.vd-dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 4.25rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.75rem;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.72;
+  transform: scale(0.94);
+  transition:
+    opacity var(--vd-duration-fast, 144ms) var(--vd-ease-out, cubic-bezier(0.236, 1, 0.382, 1)),
+    transform var(--vd-duration-fast, 144ms) var(--vd-ease-out, cubic-bezier(0.236, 1, 0.382, 1)),
+    color var(--vd-duration-instant, 89ms) ease;
+}
+
+.vd-dock-items-inline .vd-dock-item {
+  flex-direction: row;
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.vd-dock-item:hover,
+.vd-dock-item:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+  background: transparent;
+  outline: none;
+}
+
+.vd-dock-item:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--vd-text-primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.vd-dock-item.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vd-dock.is-vertical.vd-dock-items-auto .vd-dock-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vd-dock-badge {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.2rem;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.vd-dock-brand-spin {
+  display: inline-flex;
+  transform: rotate(var(--vd-dock-brand-angle));
+}
+
+.vd-dock-label {
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.vd-dock-item.is-active .vd-dock-label {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.vd-dock .vd-theme-switcher-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--vd-text-secondary);
+}
+
+.vd-dock .vd-theme-switcher-toggle:hover {
+  color: var(--vd-text-primary);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.vd-dock .vd-theme-switcher-toggle:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--vd-text-primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* Always-dark near-black frost — beats Seemore wash / navbar glass ::before */
+.vd-dock.vd-dock-dark.vd-glass,
+.vd-dock.vd-dock-dark.vd-glass-1,
+.vd-dock.vd-dock-dark.vd-glass-2,
+.vd-dock.vd-dock-dark.vd-glass-3,
+.vd-dock.vd-dock-dark.vd-glass-5,
+.vd-dock.vd-dock-dark.vd-glass-8,
+.vd-dock.vd-dock-dark.vd-glass-13,
+.vd-dock.vd-dock-dark.vd-glass-21,
+.vd-dock.vd-dock-dark.vd-glass-34 {
+  --vd-text-primary: #f4f4f5;
+  --vd-text-secondary: #a1a1aa;
+  --vd-glass-blur: 22px;
+  --vd-glass-saturate: 1.8;
+  --vd-glass-bg-opacity: 0.9;
+  --vd-glass-highlight-alpha: 0;
+  --vd-glass-border-alpha: 0.22;
+
+  background: color-mix(in srgb, #0a0a0a 90%, transparent);
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+
+.vd-dock.vd-dock-dark.vd-glass::before,
+.vd-dock.vd-dock-dark.vd-glass-1::before,
+.vd-dock.vd-dock-dark.vd-glass-2::before,
+.vd-dock.vd-dock-dark.vd-glass-3::before,
+.vd-dock.vd-dock-dark.vd-glass-5::before,
+.vd-dock.vd-dock-dark.vd-glass-8::before,
+.vd-dock.vd-dock-dark.vd-glass-13::before,
+.vd-dock.vd-dock-dark.vd-glass-21::before,
+.vd-dock.vd-dock-dark.vd-glass-34::before {
+  background: none;
+  background-image: none;
+  opacity: 0;
+}
+
+.vd-dock-tint-crimson {
+  --vd-dock-tint: var(--vd-crimson-6);
+}
+
+.vd-dock-tint-red {
+  --vd-dock-tint: var(--vd-red-6);
+}
+
+.vd-dock-tint-vermilion {
+  --vd-dock-tint: var(--vd-vermilion-6);
+}
+
+.vd-dock-tint-orange {
+  --vd-dock-tint: var(--vd-orange-6);
+}
+
+.vd-dock-tint-gold {
+  --vd-dock-tint: var(--vd-gold-6);
+}
+
+.vd-dock-tint-yellow {
+  --vd-dock-tint: var(--vd-yellow-6);
+}
+
+.vd-dock-tint-green {
+  --vd-dock-tint: var(--vd-green-6);
+}
+
+.vd-dock-tint-forest {
+  --vd-dock-tint: var(--vd-forest-6);
+}
+
+.vd-dock-tint-teal {
+  --vd-dock-tint: var(--vd-teal-6);
+}
+
+.vd-dock-tint-blue {
+  --vd-dock-tint: var(--vd-blue-6);
+}
+
+.vd-dock-tint-cobalt {
+  --vd-dock-tint: var(--vd-cobalt-6);
+}
+
+.vd-dock-tint-violet {
+  --vd-dock-tint: var(--vd-violet-6);
+}
+
+.vd-dock-tint-deep-purple {
+  --vd-dock-tint: var(--vd-deep-purple-6);
+}
+
+.vd-dock-tint-pink {
+  --vd-dock-tint: var(--vd-pink-6);
+}
+
+.vd-dock.vd-dock-dark[class*="vd-dock-tint-"] {
+  background: color-mix(in srgb, var(--vd-dock-tint) 38%, #0a0a0a);
+}
+
+.vd-dock.vd-dock-dark[class*="vd-dock-tint-"]:not(.vd-dock-tint-accent) {
+  --vd-dock-ink: color-mix(in srgb, var(--vd-dock-tint) 35%, white);
+
+  color: var(--vd-dock-ink);
+}
+
+/* Accent tint mode: constant ink pill, hue left to items and the brand slot.
+   One class more than the surface rule above, so weight alone picks the winner
+   and neither `!important` nor source order is load-bearing. */
+.vd-dock.vd-dock-dark.vd-dock-tint-accent[class*="vd-dock-tint-"] {
+  background: color-mix(in srgb, #0a0a0a 90%, transparent);
+  background-image: none;
+}
+
+.vd-dock-items-stack .vd-dock-item {
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .vd-dock {
+    transition: none;
+  }
+
+  :root:not([data-motion="full"]) .vd-dock-item {
+    transition: none;
+  }
+
+  :root:not([data-motion="full"])
+    .vd-dock-item:not(.is-active):is(:hover, :focus-visible) {
+    transform: scale(0.94);
+  }
+}
+
+/* Off stops motion. Resting element transforms (.vd-dock placement and idle
+   .vd-dock-item scale) are static layout/hierarchy, so only morph/hover motion
+   is suppressed. */
+html[data-motion="off"] .vd-dock,
+html[data-motion="off"] .vd-dock-item,
+html[data-motion="off"] .vd-dock-nav,
+html[data-motion="off"] .vd-dock-actions {
+  transition: none !important;
+}
+
+html[data-motion="off"] .vd-dock-nav,
+html[data-motion="off"] .vd-dock-actions {
+  transform: none !important;
+}
+
+html[data-motion="off"]
+  .vd-dock-item:not(.is-active):is(:hover, :focus-visible) {
+  transform: scale(0.94);
+}
+
+html[data-motion="reduce"] .vd-dock {
+  --vd-dock-morph: var(--vd-duration-instant, 89ms);
+}
+
+html[data-motion="reduce"] .vd-dock-item {
+  transition: opacity var(--vd-duration-instant, 89ms) ease;
+}
+
+html[data-motion="reduce"]
+  .vd-dock-item:not(.is-active):is(:hover, :focus-visible) {
+  transform: scale(0.94);
+}
+
+@media (max-width: 767px) {
+  .vd-dock.is-horizontal .vd-dock-nav {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .vd-dock.is-horizontal .vd-dock-links {
+    width: max-content;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --vd-dock-height: 4.8rem;
+    --vd-dock-brand-size: 1.1rem;
+  }
+}
+
+/* Accent mode colors the mark and active glyph, keeping labels neutral. */
+.vd-dock.vd-dock-tint-accent[class*="vd-dock-tint-"] .vd-dock-brand,
+.vd-dock.vd-dock-tint-accent[class*="vd-dock-tint-"] .vd-dock-item.is-active > :is(i, .vd-icon) {
+  color: var(--vd-dock-tint);
+}

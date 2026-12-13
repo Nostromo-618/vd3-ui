@@ -1,0 +1,114 @@
+{
+  "name": "@vanduo-oss/vd3",
+  "version": "2.0.0",
+  "description": "Vanduo UI for Vue 3 — design system and component library (the vd3 line)",
+  "type": "module",
+  "private": true,
+  "homepage": "https://github.com/nostromo-618/vd3-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nostromo-618/vd3-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nostromo-618/vd3-ui/issues"
+  },
+  "license": "MIT",
+  "author": "vanduo-oss",
+  "keywords": [
+    "vue",
+    "vue3",
+    "components",
+    "composables",
+    "design-system",
+    "design-tokens",
+    "ui",
+    "css",
+    "vanduo"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "skills",
+    "CHANGELOG.md",
+    "LICENSE",
+    "recipes",
+    "styles.d.ts"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./highlight": {
+      "types": "./dist/highlight.d.ts",
+      "import": "./dist/highlight.js",
+      "require": "./dist/highlight.cjs"
+    },
+    "./css": {
+      "types": "./styles.d.ts",
+      "default": "./dist/vd3.min.css"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && node scripts/build-tokens.mjs && node scripts/check-motion-tokens.mjs && node scripts/build-css.mjs && vite build && vue-tsc -p tsconfig.build.json && node scripts/check-class-coverage.mjs",
+    "prepack": "pnpm run build",
+    "release": "pnpm run build",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:css": "node scripts/build-css.mjs",
+    "check:classes": "node scripts/check-class-coverage.mjs",
+    "check:motion": "node scripts/check-motion-tokens.mjs",
+    "gen:fib": "node scripts/generate-fib-palette.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,vue}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{ts,vue}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\"",
+    "stylelint": "stylelint \"css/**/*.css\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "skills:generate": "node scripts/generate-skills.mjs",
+    "test:skills": "node scripts/check-skills.mjs",
+    "test:size": "node scripts/check-size.mjs",
+    "test:specs": "node scripts/check-specs.mjs"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "@typescript-eslint/parser": "8.74.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "@vue/tsconfig": "^0.9.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.12.1",
+    "jsdom": "^29.1.1",
+    "lightningcss": "^1.33.0",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46",
+    "vue-eslint-parser": "10.4.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@10.28.2"
+}

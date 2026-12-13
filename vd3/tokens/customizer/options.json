@@ -1,0 +1,67 @@
+{
+  "$description": "Theme-customizer option metadata shared by every Vanduo engine. Swatch colors are curated display values; keys match the framework's data-palette / data-primary / data-neutral / data-radius / data-font contract.",
+  "palettes": [
+    { "key": "fibonacci", "name": "Fibonacci", "description": "Golden-angle OKLCH palette — Vanduo's native color system." }
+  ],
+  "primary": [
+    { "key": "black", "name": "Black", "color": "#000000" },
+    { "key": "crimson", "name": "Crimson", "color": "#e90052" },
+    { "key": "red", "name": "Red", "color": "#eb003d" },
+    { "key": "vermilion", "name": "Vermilion", "color": "#de3400" },
+    { "key": "orange", "name": "Orange", "color": "#ec6a00" },
+    { "key": "amber", "name": "Amber", "color": "#e89800" },
+    { "key": "gold", "name": "Gold", "color": "#e6ac00" },
+    { "key": "yellow", "name": "Yellow", "color": "#e3be00" },
+    { "key": "lime", "name": "Lime", "color": "#80b700" },
+    { "key": "green", "name": "Green", "color": "#00ae45" },
+    { "key": "forest", "name": "Forest", "color": "#00ab62" },
+    { "key": "emerald", "name": "Emerald", "color": "#00a974" },
+    { "key": "teal", "name": "Teal", "color": "#00a68f" },
+    { "key": "cyan", "name": "Cyan", "color": "#00a3aa" },
+    { "key": "sky", "name": "Sky", "color": "#009ec7" },
+    { "key": "blue", "name": "Blue", "color": "#0074e1" },
+    { "key": "cobalt", "name": "Cobalt", "color": "#286aff" },
+    { "key": "indigo", "name": "Indigo", "color": "#5163ff" },
+    { "key": "violet", "name": "Violet", "color": "#8f4aff" },
+    { "key": "deep-purple", "name": "Deep Purple", "color": "#af1aff" },
+    { "key": "purple", "name": "Purple", "color": "#c027d6" },
+    { "key": "fuchsia", "name": "Fuchsia", "color": "#d30bb7" },
+    { "key": "pink", "name": "Pink", "color": "#df008d" },
+    { "key": "rose", "name": "Rose", "color": "#e80058" }
+  ],
+  "neutral": [
+    { "key": "obsidian", "name": "Obsidian", "color": "#61656c" },
+    { "key": "charcoal", "name": "Charcoal", "color": "#60656b" },
+    { "key": "graphite", "name": "Graphite", "color": "#5f666a" },
+    { "key": "slate", "name": "Slate", "color": "#5e666c" },
+    { "key": "mist", "name": "Mist", "color": "#5d6769" },
+    { "key": "gray", "name": "Gray", "color": "#626568" },
+    { "key": "zinc", "name": "Zinc", "color": "#646467" },
+    { "key": "neutral", "name": "Neutral", "color": "#656565" },
+    { "key": "ash", "name": "Ash", "color": "#626661" },
+    { "key": "stone", "name": "Stone", "color": "#686460" },
+    { "key": "taupe", "name": "Taupe", "color": "#6a6262" },
+    { "key": "sand", "name": "Sand", "color": "#68645e" }
+  ],
+  "radius": ["0", "0.125", "0.25", "0.375", "0.5"],
+  "fonts": [
+    { "key": "jetbrains-mono", "name": "JetBrains Mono" },
+    { "key": "system", "name": "System Default" },
+    { "key": "nunito", "name": "Nunito" },
+    { "key": "ubuntu", "name": "Ubuntu" },
+    { "key": "lato", "name": "Lato" },
+    { "key": "open-sans", "name": "Open Sans" }
+  ],
+  "themeModes": ["system", "dark", "light"],
+  "motionModes": ["auto", "full", "reduce", "off"],
+  "defaults": {
+    "palette": "fibonacci",
+    "primaryLight": "black",
+    "primaryDark": "amber",
+    "neutral": "charcoal",
+    "radius": "0.5",
+    "font": "ubuntu",
+    "theme": "system",
+    "motion": "auto"
+  }
+}

@@ -1,0 +1,520 @@
+/**
+ * Vanduo Framework - Design Tokens
+ * Centralized CSS custom properties for consistent theming
+ */
+
+:root {
+  /* ============================================
+   * COLOR TOKENS
+   * Fibonacci palette with semantic mapping
+   * ============================================ */
+
+  /* Primary Colors */
+  --vd-color-primary: var(--vd-primary-5);
+  --vd-color-primary-light: var(--vd-primary-3);
+  --vd-color-primary-dark: var(--vd-primary-7);
+  --vd-color-primary-hover: var(--vd-primary-6);
+  --vd-color-primary-active: var(--vd-primary-7);
+  --vd-color-primary-rgb: var(--vd-primary-rgb-light);
+  --vd-color-primary-alpha-5: color-mix(
+    in srgb,
+    var(--vd-color-primary) 5%,
+    transparent
+  );
+  --vd-color-primary-alpha-08: color-mix(
+    in srgb,
+    var(--vd-color-primary) 8%,
+    transparent
+  );
+  --vd-color-primary-alpha-10: color-mix(
+    in srgb,
+    var(--vd-color-primary) 10%,
+    transparent
+  );
+  --vd-color-primary-alpha-15: color-mix(
+    in srgb,
+    var(--vd-color-primary) 15%,
+    transparent
+  );
+  --vd-color-primary-alpha-20: color-mix(
+    in srgb,
+    var(--vd-color-primary) 20%,
+    transparent
+  );
+  --vd-color-primary-alpha-30: color-mix(
+    in srgb,
+    var(--vd-color-primary) 30%,
+    transparent
+  );
+  --vd-color-primary-alpha-40: color-mix(
+    in srgb,
+    var(--vd-color-primary) 40%,
+    transparent
+  );
+  --vd-color-primary-alpha-50: color-mix(
+    in srgb,
+    var(--vd-color-primary) 50%,
+    transparent
+  );
+
+  /* Secondary Colors */
+  --vd-color-secondary: var(--vd-secondary-5);
+  --vd-color-secondary-light: var(--vd-secondary-3);
+  --vd-color-secondary-dark: var(--vd-secondary-7);
+  --vd-color-secondary-hover: var(--vd-secondary-6);
+  --vd-color-secondary-active: var(--vd-secondary-7);
+  --vd-color-secondary-alpha-10: color-mix(
+    in srgb,
+    var(--vd-color-secondary) 10%,
+    transparent
+  );
+  --vd-color-secondary-alpha-20: color-mix(
+    in srgb,
+    var(--vd-color-secondary) 20%,
+    transparent
+  );
+
+  /* Accent */
+  --vd-color-accent: var(--vd-color-primary);
+  --vd-color-accent-light: var(--vd-color-primary-light);
+  --vd-color-accent-dark: var(--vd-color-primary-dark);
+
+  /* Brand Mark Lobes & Ring (consumed by SVG logos and favicons) */
+  --vd-brand-lobe-light: var(--vd-primary-2);
+  --vd-brand-lobe-mid: var(--vd-primary-5);
+  --vd-brand-lobe-dark: var(--vd-primary-8);
+  --vd-brand-ring: var(--vd-primary-3);
+  --vd-brand-stroke: var(--vd-primary-0);
+
+  /* Semantic Colors */
+  --vd-color-success: var(--vd-success-6);
+  --vd-color-success-light: var(--vd-success-4);
+  --vd-color-success-dark: var(--vd-success-7);
+  --vd-color-success-hover: var(--vd-success-7);
+  --vd-color-success-active: var(--vd-success-8);
+  --vd-color-success-rgb: var(--vd-success-rgb);
+  --vd-color-success-alpha-10: color-mix(
+    in srgb,
+    var(--vd-color-success) 10%,
+    transparent
+  );
+  --vd-color-success-alpha-20: color-mix(
+    in srgb,
+    var(--vd-color-success) 20%,
+    transparent
+  );
+
+  --vd-color-warning: var(--vd-warning-6);
+  --vd-color-warning-light: var(--vd-warning-4);
+  --vd-color-warning-dark: var(--vd-warning-7);
+  --vd-color-warning-hover: var(--vd-warning-7);
+  --vd-color-warning-active: var(--vd-warning-8);
+  --vd-color-warning-rgb: var(--vd-warning-rgb);
+  --vd-color-warning-alpha-10: color-mix(
+    in srgb,
+    var(--vd-color-warning) 10%,
+    transparent
+  );
+  --vd-color-warning-alpha-20: color-mix(
+    in srgb,
+    var(--vd-color-warning) 20%,
+    transparent
+  );
+  --vd-color-warning-alpha-30: color-mix(
+    in srgb,
+    var(--vd-color-warning) 30%,
+    transparent
+  );
+
+  --vd-color-error: var(--vd-danger-6);
+  --vd-color-error-light: var(--vd-danger-4);
+  --vd-color-error-dark: var(--vd-danger-7);
+  --vd-color-error-hover: var(--vd-danger-7);
+  --vd-color-error-active: var(--vd-danger-8);
+  --vd-color-error-rgb: var(--vd-danger-rgb);
+  --vd-color-error-alpha-10: color-mix(
+    in srgb,
+    var(--vd-color-error) 10%,
+    transparent
+  );
+  --vd-color-error-alpha-20: color-mix(
+    in srgb,
+    var(--vd-color-error) 20%,
+    transparent
+  );
+
+  --vd-color-danger: var(--vd-color-error);
+  --vd-color-danger-light: var(--vd-color-error-light);
+  --vd-color-danger-dark: var(--vd-color-error-dark);
+  --vd-color-danger-hover: var(--vd-color-error-hover);
+  --vd-color-danger-active: var(--vd-color-error-active);
+  --vd-color-danger-alpha-10: var(--vd-color-error-alpha-10);
+  --vd-color-danger-alpha-20: var(--vd-color-error-alpha-20);
+
+  --vd-color-info: var(--vd-info-6);
+  --vd-color-info-light: var(--vd-info-4);
+  --vd-color-info-dark: var(--vd-info-7);
+  --vd-color-info-hover: var(--vd-info-7);
+  --vd-color-info-active: var(--vd-info-8);
+  --vd-color-info-rgb: var(--vd-info-rgb);
+  --vd-color-info-alpha-10: color-mix(
+    in srgb,
+    var(--vd-color-info) 10%,
+    transparent
+  );
+  --vd-color-info-alpha-20: color-mix(
+    in srgb,
+    var(--vd-color-info) 20%,
+    transparent
+  );
+
+  /* Neutral Colors (Fibonacci gray scale) */
+  --vd-color-white: #ffffff;
+  --vd-color-black: #000000;
+  --vd-color-gray-50: var(--vd-gray-0);
+  --vd-color-gray-100: var(--vd-gray-2);
+  --vd-color-gray-200: var(--vd-gray-3);
+  --vd-color-gray-300: var(--vd-gray-4);
+  --vd-color-gray-400: var(--vd-gray-5);
+  --vd-color-gray-500: var(--vd-gray-6);
+  --vd-color-gray-600: var(--vd-gray-7);
+  --vd-color-gray-700: var(--vd-gray-8);
+  --vd-color-gray-800: var(--vd-gray-9);
+  --vd-color-gray-900: #1a1d20;
+
+  /* ============================================
+   * BACKGROUND TOKENS
+   * ============================================ */
+  --vd-bg-primary: var(--vd-color-white);
+  --vd-bg-secondary: var(--vd-color-gray-100);
+  --vd-bg-tertiary: var(--vd-color-gray-200);
+  --vd-bg-dark: var(--vd-color-gray-800);
+  --vd-bg-darker: var(--vd-color-gray-900);
+
+  /* ============================================
+   * TEXT TOKENS
+   * ============================================ */
+  --vd-text-primary: var(--vd-color-gray-900);
+  --vd-text-secondary: var(--vd-color-gray-600);
+  --vd-text-muted: var(--vd-color-gray-600);
+  --vd-text-light: var(--vd-color-gray-400);
+  --vd-text-tertiary: var(--vd-text-secondary);
+  --vd-text-disabled: var(--vd-text-muted);
+  --vd-text-on-primary: var(--vd-color-black);
+  --vd-text-on-primary-hover: var(--vd-color-white);
+  --vd-text-on-status: var(--vd-color-black);
+  --vd-text-inverse: var(--vd-color-white);
+
+  /* ============================================
+   * BORDER TOKENS
+   * ============================================ */
+  --vd-border-color: var(--vd-color-gray-300);
+  --vd-border-color-light: var(--vd-color-gray-200);
+  --vd-border-color-dark: var(--vd-color-gray-400);
+  --vd-border-width: 1px;
+  --vd-border-radius-sm: 0.25rem;
+  --vd-border-radius-md: 0.5rem;
+  --vd-border-radius-lg: 0.75rem;
+  --vd-border-radius-xl: 1rem;
+
+  /* ============================================
+   * TYPOGRAPHY TOKENS
+   * ============================================ */
+  --vd-font-family-base:
+    "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --vd-font-family-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Font Sizes (Fibonacci scale) */
+  --vd-font-size-xs: 0.75rem;
+  --vd-font-size-sm: 0.8125rem;
+  --vd-font-size-base: 1rem;
+  --vd-font-size-lg: 1.125rem;
+  --vd-font-size-xl: 1.25rem;
+  --vd-font-size-2xl: 1.5rem;
+  --vd-font-size-3xl: 1.875rem;
+  --vd-font-size-4xl: 2.25rem;
+
+  /* Font Weights */
+  --vd-font-weight-light: 300;
+  --vd-font-weight-normal: 400;
+  --vd-font-weight-medium: 500;
+  --vd-font-weight-semibold: 600;
+  --vd-font-weight-bold: 700;
+
+  /* Line Heights */
+  --vd-line-height-tight: 1.25;
+  --vd-line-height-normal: 1.5;
+  --vd-line-height-relaxed: 1.75;
+
+  /* ============================================
+   * SPACING TOKENS (Fibonacci)
+   * ============================================ */
+  --vd-space-fib-1: 0.125rem; /* 2px */
+  --vd-space-fib-2: 0.25rem; /* 4px */
+  --vd-space-fib-3: 0.375rem; /* 6px */
+  --vd-space-fib-5: 0.5rem; /* 8px */
+  --vd-space-fib-8: 0.75rem; /* 12px */
+  --vd-space-fib-13: 0.8125rem; /* 13px */
+  --vd-space-fib-21: 1.3125rem; /* 21px */
+  --vd-space-fib-34: 2.125rem; /* 34px */
+  --vd-space-fib-55: 3.4375rem; /* 55px */
+
+  /* Standard spacing */
+  --vd-space-1: 0.25rem;
+  --vd-space-2: 0.5rem;
+  --vd-space-3: 0.75rem;
+  --vd-space-4: 1rem;
+  --vd-space-5: 1.25rem;
+  --vd-space-6: 1.5rem;
+  --vd-space-8: 2rem;
+  --vd-space-10: 2.5rem;
+  --vd-space-12: 3rem;
+  --vd-space-16: 4rem;
+
+  /* ============================================
+   * SHADOW TOKENS
+   * ============================================ */
+  --vd-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --vd-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --vd-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --vd-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+  /* ============================================
+   * GLASS TOKENS (Seemore Glass — Fibonacci step 5 defaults)
+   * Steps 1/2/3/5/8/13/21/34/55/89 live as modifier bundles in effects/glass.css
+   * Blur soft-cap ~20–26px; step 89 is the marketing extreme (~100 ceiling).
+   * ============================================ */
+  --vd-glass-blur: 8px;
+  --vd-glass-saturate: 1.7;
+  --vd-glass-bg-opacity: 0.2;
+  --vd-glass-bg-light: rgba(255, 255, 255, var(--vd-glass-bg-opacity));
+  --vd-glass-bg-dark: rgba(30, 30, 30, var(--vd-glass-bg-opacity));
+  --vd-glass-border-alpha: 0.24;
+  --vd-glass-border-light: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+  --vd-glass-border-dark: rgba(255, 255, 255, 0.12);
+  --vd-glass-highlight-alpha: 0.22;
+  --vd-glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  --vd-glass-noise-opacity: 0.035;
+  /* Decorative Surfaces (effects/surfaces.css) */
+  --vd-surface-intensity: 1;
+  --vd-surface-contrast: 1;
+  --vd-surface-min-height: 12rem;
+
+  /* ============================================
+   * TRANSITION TOKENS (Deprecated aliases -> Fibonacci motion tokens)
+   * Prefer --vd-duration-* and --vd-ease-* from core/motion.css.
+   * ============================================ */
+  --vd-transition-fast: var(--vd-duration-144) var(--vd-ease-in-out);
+  --vd-transition-normal: var(--vd-duration-233) var(--vd-ease-in-out);
+  --vd-transition-slow: var(--vd-duration-377) var(--vd-ease-in-out);
+
+  /* ============================================
+   * Z-INDEX TOKENS
+   * ============================================ */
+  --vd-z-dropdown: 1000;
+  --vd-z-sticky: 1020;
+  --vd-z-fixed: 1030;
+  --vd-z-modal-backdrop: 1040;
+  --vd-z-modal: 1050;
+  --vd-z-popover: 1060;
+  --vd-z-tooltip: 1070;
+  --vd-z-toast: 1080;
+
+  /* ============================================
+   * BREAKPOINT TOKENS
+   * (Documented, not CSS variables - used in media queries)
+   * ============================================ */
+  /* sm: 576px */
+  /* md: 768px */
+  /* lg: 992px */
+  /* xl: 1200px */
+  /* 2xl: 1400px */
+}
+
+/* On-fill ink: Fibonacci step-5 rest fills use black ink except black primary;
+ * step-7 hover fills are dark enough for white ink except bright yellow-green cusp hues. */
+html[data-primary="black"] {
+  --vd-text-on-primary: var(--vd-color-white);
+  --vd-text-on-primary-hover: var(--vd-color-white);
+}
+
+html[data-primary="crimson"],
+html[data-primary="forest"],
+html[data-primary="cobalt"],
+html[data-primary="deep-purple"] {
+  --vd-text-on-primary: var(--vd-color-black);
+  --vd-text-on-primary-hover: var(--vd-color-white);
+}
+
+html[data-primary="amber"],
+html[data-primary="gold"],
+html[data-primary="yellow"],
+html[data-primary="lime"] {
+  --vd-text-on-primary-hover: var(--vd-color-black);
+}
+
+/* ============================================
+ * DARK MODE TOKENS
+ * ============================================ */
+[data-theme="dark"],
+html[data-theme="dark"][data-palette="fibonacci"] {
+  --vd-bg-primary: var(--vd-color-gray-900);
+  --vd-bg-secondary: var(--vd-color-gray-800);
+  --vd-bg-tertiary: var(--vd-color-gray-700);
+  --vd-bg-dark: var(--vd-color-black);
+  --vd-bg-darker: #000000;
+
+  --vd-text-primary: var(--vd-color-gray-100);
+  --vd-text-secondary: var(--vd-color-gray-400);
+  --vd-text-muted: var(--vd-gray-4);
+  --vd-text-light: var(--vd-color-gray-600);
+  --vd-text-on-primary: var(--vd-color-black);
+  --vd-text-on-primary-hover: var(--vd-color-black);
+  --vd-text-on-status: var(--vd-color-black);
+  --vd-text-inverse: var(--vd-color-gray-900);
+
+  --vd-border-color: var(--vd-color-gray-700);
+  --vd-border-color-light: var(--vd-color-gray-800);
+  --vd-border-color-dark: var(--vd-color-gray-600);
+
+  --vd-color-primary: var(--vd-primary-4);
+  --vd-color-primary-rgb: var(--vd-primary-rgb-dark);
+  --vd-color-primary-light: var(--vd-primary-3);
+  --vd-color-primary-dark: var(--vd-primary-5);
+  --vd-color-primary-hover: var(--vd-primary-5);
+  --vd-color-primary-active: var(--vd-primary-6);
+  --vd-color-primary-alpha-10: color-mix(in srgb, var(--vd-color-primary) 15%, transparent);
+  --vd-color-primary-alpha-20: color-mix(in srgb, var(--vd-color-primary) 25%, transparent);
+  --vd-brand-lobe-light: var(--vd-primary-2);
+  --vd-brand-lobe-mid: var(--vd-primary-4);
+  --vd-brand-lobe-dark: var(--vd-primary-7);
+  --vd-brand-ring: var(--vd-primary-3);
+  --vd-brand-stroke: var(--vd-primary-0);
+
+  --vd-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --vd-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --vd-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+
+  --vd-glass-bg-light: var(--vd-glass-bg-dark);
+  --vd-glass-border-light: var(--vd-glass-border-dark);
+  --vd-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --vd-glass-highlight-alpha: 0.16;
+}
+
+/* Dark + black primary: rest fill (step 4) passes with black; hover (step 5) needs white. */
+html[data-theme="dark"][data-primary="black"] {
+  --vd-text-on-primary: var(--vd-color-black);
+  --vd-text-on-primary-hover: var(--vd-color-white);
+}
+
+html[data-theme="dark"][data-primary="crimson"],
+html[data-theme="dark"][data-primary="forest"],
+html[data-theme="dark"][data-primary="cobalt"],
+html[data-theme="dark"][data-primary="deep-purple"] {
+  --vd-text-on-primary: var(--vd-color-black);
+  --vd-text-on-primary-hover: var(--vd-color-black);
+}
+
+/* Dark mode via prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  :root:not([data-theme])[data-palette="fibonacci"] {
+    --vd-bg-primary: var(--vd-color-gray-900);
+    --vd-bg-secondary: var(--vd-color-gray-800);
+    --vd-bg-tertiary: var(--vd-color-gray-700);
+    --vd-bg-dark: var(--vd-color-black);
+    --vd-bg-darker: #000000;
+
+    --vd-text-primary: var(--vd-color-gray-100);
+    --vd-text-secondary: var(--vd-color-gray-400);
+    --vd-text-muted: var(--vd-gray-4);
+    --vd-text-light: var(--vd-color-gray-600);
+    --vd-text-on-primary: var(--vd-color-black);
+    --vd-text-on-primary-hover: var(--vd-color-black);
+    --vd-text-on-status: var(--vd-color-black);
+    --vd-text-inverse: var(--vd-color-gray-900);
+
+    --vd-border-color: var(--vd-color-gray-700);
+    --vd-border-color-light: var(--vd-color-gray-800);
+    --vd-border-color-dark: var(--vd-color-gray-600);
+
+    --vd-color-primary: var(--vd-primary-4);
+    --vd-color-primary-rgb: var(--vd-primary-rgb-dark);
+    --vd-color-primary-light: var(--vd-primary-3);
+    --vd-color-primary-dark: var(--vd-primary-5);
+    --vd-color-primary-hover: var(--vd-primary-5);
+    --vd-color-primary-active: var(--vd-primary-6);
+    --vd-color-primary-alpha-10: color-mix(in srgb, var(--vd-color-primary) 15%, transparent);
+    --vd-color-primary-alpha-20: color-mix(in srgb, var(--vd-color-primary) 25%, transparent);
+    --vd-brand-lobe-light: var(--vd-primary-2);
+    --vd-brand-lobe-mid: var(--vd-primary-4);
+    --vd-brand-lobe-dark: var(--vd-primary-7);
+    --vd-brand-ring: var(--vd-primary-3);
+    --vd-brand-stroke: var(--vd-primary-0);
+
+    --vd-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --vd-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --vd-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+
+    --vd-glass-bg-light: var(--vd-glass-bg-dark);
+    --vd-glass-border-light: var(--vd-glass-border-dark);
+    --vd-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    --vd-glass-highlight-alpha: 0.16;
+  }
+
+  :root:not([data-theme])[data-primary="black"],
+  :root:not([data-theme])[data-primary="crimson"],
+  :root:not([data-theme])[data-primary="forest"],
+  :root:not([data-theme])[data-primary="cobalt"],
+  :root:not([data-theme])[data-primary="deep-purple"] {
+    --vd-text-on-primary: var(--vd-color-black);
+    --vd-text-on-primary-hover: var(--vd-color-white);
+  }
+
+  :root:not([data-theme])[data-primary="crimson"],
+  :root:not([data-theme])[data-primary="forest"],
+  :root:not([data-theme])[data-primary="cobalt"],
+  :root:not([data-theme])[data-primary="deep-purple"] {
+    --vd-text-on-primary: var(--vd-color-black);
+    --vd-text-on-primary-hover: var(--vd-color-black);
+  }
+}
+
+/* Foreground accents are separate from saturated fills. Recompute at theme
+   boundaries so nested previews use their own text/surface colors. */
+:root,
+[data-theme],
+[data-primary],
+[data-palette],
+[data-neutral] {
+  --vd-text-accent: color-mix(
+    in srgb,
+    var(--vd-color-primary) 35%,
+    var(--vd-text-primary)
+  );
+  --vd-text-secondary-accent: color-mix(
+    in srgb,
+    var(--vd-color-secondary) 35%,
+    var(--vd-text-primary)
+  );
+  --vd-text-success: color-mix(
+    in srgb,
+    var(--vd-color-success) 35%,
+    var(--vd-text-primary)
+  );
+  --vd-text-error: color-mix(
+    in srgb,
+    var(--vd-color-error) 35%,
+    var(--vd-text-primary)
+  );
+  --vd-text-warning: color-mix(
+    in srgb,
+    var(--vd-color-warning) 35%,
+    var(--vd-text-primary)
+  );
+  --vd-text-info: color-mix(
+    in srgb,
+    var(--vd-color-info) 35%,
+    var(--vd-text-primary)
+  );
+}

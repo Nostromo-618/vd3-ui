@@ -1,0 +1,47 @@
+schema: spec-driven
+
+context: |
+  Package: @vanduo-oss/vd3 (MIT, vanduo-oss org). The Vue 3-only design system —
+  standalone and 100% first-party (zero third-party code, fonts, palettes, or
+  licenses). Zero runtime deps beyond a vue >=3.3 peer. No Pinia (useToast and
+  useThemePreference are module-scope reactive() singletons).
+  Stack: Vue 3 Composition API + TypeScript SFC library, DTCG tokens in tokens/,
+  authored CSS in css/ with generated Fibonacci color partials in
+  css/core/generated/ (gitignored).
+  Build order: scripts/clean-dist.mjs -> scripts/build-tokens.mjs ->
+  scripts/check-motion-tokens.mjs -> scripts/build-css.mjs (lightningcss) ->
+  vite build (lib es+cjs, externalize vue only) -> vue-tsc ->
+  scripts/check-class-coverage.mjs.
+  Exports: "." (components + composables + theme/icon-pack API + token data),
+  "./highlight" (highlightCode/highlight), "./css" (dist/vd3.min.css),
+  "./tokens.json" (dist/tokens.json), "./package.json".
+  Built-in icons use first-party inline SVGs in src/icons/builtinIcons.ts
+  (BUILTIN_ICON_PACK) and consumers plug in external packs via iconPackOptions /
+  setIconPackOptions(). Built-in palette is Fibonacci only (consumers plug in
+  external palettes via paletteOptions / setPaletteOptions()). Text fonts are host-
+  supplied. CSS classes use vd-* prefix; custom properties use --vd-*; theme via
+  data-palette/-primary/-neutral/-radius/-theme/-font/-motion attributes;
+  localStorage keys keep the vanduo-* prefix.
+  Tests: vitest + @vue/test-utils + jsdom. Every exported component/composable has >=1 spec.
+  Do not publish openspec/ to npm (files field is dist/, README.md, SKILL.md,
+  skills/, CHANGELOG.md, LICENSE, recipes, styles.d.ts).
+
+rules:
+  proposal:
+    - Call out semver impact and API compatibility with prior releases (migration notes)
+    - Always include a "Non-goals" section
+  specs:
+    - Use Given/When/Then scenario format under each requirement
+    - Use SHALL/MUST for normative requirements
+    - Avoid retired v1 terms enforced by scripts/check-specs.mjs
+  design:
+    - Pure Vue only — no window.Vanduo* globals, no IIFE loading, no DOM-scan auto-init layers
+    - All browser access in onMounted/onScopeDispose (SSR-safe under vite-ssg)
+    - Prefer extending existing components/composables over new abstractions
+    - No new runtime npm dependencies
+  tasks:
+    - Include pnpm build, pnpm test, pnpm test:skills, and pnpm test:specs when code changes
+    - Include check-class-coverage gate when components or CSS change
+    - Include docs sync step (vd3-docs / vd3-docs-template) when public API or CSS changes
+  changelog:
+    - Track packages only (@vanduo-oss/vd3); never docs-site content

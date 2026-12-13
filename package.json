@@ -1,0 +1,15 @@
+{
+  "name": "vd3-ui",
+  "private": true,
+  "description": "Portfolio workspace for the VD3 UI component library and its documentation site.",
+  "scripts": {
+    "dev": "pnpm --filter @vanduo-oss/vd3-docs dev",
+    "build": "pnpm --filter @vanduo-oss/vd3 build && pnpm --filter @vanduo-oss/vd3-docs build",
+    "typecheck": "pnpm --filter @vanduo-oss/vd3 typecheck && pnpm --filter @vanduo-oss/vd3-docs typecheck"
+  },
+  "engines": {
+    "node": ">=26",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@10.28.2"
+}

@@ -1,0 +1,795 @@
+/**
+ * Vanduo Framework - Navbar (Seemore Glass Navbar)
+ * Navigation bar component with responsive mobile menu and golden-angle
+ * Seemore Glass frosted floating capsule support.
+ */
+
+:root {
+  /* Navbar Colors */
+  --vd-navbar-bg: var(--vd-color-white);
+  --vd-navbar-bg-dark: var(--vd-bg-dark);
+  --vd-navbar-text-color: var(--vd-text-primary);
+  --vd-navbar-text-color-dark: var(--vd-text-inverse);
+  --vd-navbar-link-color: var(--vd-text-primary);
+  --vd-navbar-link-hover-color: var(--vd-color-primary);
+  --vd-navbar-link-active-color: var(--vd-color-primary);
+  --vd-navbar-border-color: var(--vd-border-color);
+  
+  /* Navbar Spacing (Fibonacci) */
+  --vd-navbar-padding-y: 0.8125rem;   /* 13px - fib */
+  --vd-navbar-padding-x: 1.3125rem;   /* 21px - fib (21/13 ~ phi) */
+  --vd-navbar-height: 3.4375rem;      /* 55px - fib */
+  --vd-navbar-brand-font-size: var(--vd-font-size-xl);
+  --vd-navbar-nav-gap: 1.3125rem;     /* 21px - fib */
+  --vd-navbar-actions-gap: 2.125rem;  /* 34px - fib */
+
+  /* Floating inset bar (opt-in .vd-navbar-float) — responsive fib inset & radius */
+  --vd-navbar-float-inset: var(--vd-space-fib-8); /* 12px — mobile */
+  --vd-navbar-float-radius: min(
+    2.125rem,
+    calc(var(--vd-radius-scale, 0.5) * 4.25rem)
+  );
+  /* Specular rim alpha — Seemore Glass chrome highlight */
+  --vd-navbar-glass-specular: 0.58;
+  --vd-navbar-glass-elevation:
+    0 6px 6px rgba(0, 0, 0, 0.12),
+    0 0 20px rgba(0, 0, 0, 0.08);
+
+  /* Mobile Menu */
+  --vd-navbar-mobile-menu-bg: var(--vd-color-white);
+  --vd-navbar-mobile-menu-bg-dark: var(--vd-bg-dark);
+  --vd-navbar-mobile-menu-width: 233px; /* fib */
+  --vd-navbar-mobile-overlay-bg: rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vd-navbar-float-inset: var(--vd-space-fib-13); /* 13px */
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --vd-navbar-float-inset: var(--vd-space-fib-21); /* 21px */
+  }
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --vd-navbar-bg: var(--vd-bg-primary);
+  --vd-navbar-text-color: var(--vd-text-primary);
+  --vd-navbar-link-color: var(--vd-text-primary);
+  --vd-navbar-mobile-menu-bg: var(--vd-bg-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --vd-navbar-bg: var(--vd-bg-primary);
+    --vd-navbar-text-color: var(--vd-text-primary);
+    --vd-navbar-link-color: var(--vd-text-primary);
+    --vd-navbar-mobile-menu-bg: var(--vd-bg-primary);
+  }
+}
+
+/* Base Navbar */
+.vd-navbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--vd-navbar-padding-y) var(--vd-navbar-padding-x);
+  background-color: var(--vd-navbar-bg);
+  border-bottom: 1px solid var(--vd-navbar-border-color);
+  min-height: var(--vd-navbar-height);
+}
+
+/* Navbar Variant - Seemore Glass */
+.vd-navbar-glass {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, var(--vd-glass-bg-opacity, 0.25));
+  border-bottom: 1px solid rgba(255, 255, 255, var(--vd-glass-border-alpha, 0.28));
+  box-shadow:
+    var(--vd-navbar-glass-elevation),
+    inset 1px 1px 0 rgba(255, 255, 255, var(--vd-navbar-glass-specular)),
+    inset 0 0 5px
+      rgba(255, 255, 255, calc(var(--vd-navbar-glass-specular) * 0.65));
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+  /* Proxy transitions only — never animate backdrop-filter */
+  transition:
+    background var(--vd-transition-normal, 0.25s ease),
+    border-color var(--vd-transition-normal, 0.25s ease),
+    box-shadow var(--vd-transition-normal, 0.25s ease);
+}
+
+.vd-navbar-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  /* Golden-angle Seemore Glass specular sheen (matches css/effects/glass.css) */
+  background: linear-gradient(
+    var(--vd-golden-angle, 137.508deg),
+    rgba(255, 255, 255, calc(var(--vd-navbar-glass-specular) * 0.48)) 0%,
+    rgba(255, 255, 255, calc(var(--vd-navbar-glass-specular) * 0.18))
+      var(--vd-phi-percent-minor, 38.2%),
+    rgba(255, 255, 255, 0) var(--vd-phi-percent-major, 61.8%)
+  );
+}
+
+.vd-navbar-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scroll-activated: transparent at rest, frosted glass once scrolled */
+.vd-navbar-glass:not(.vd-navbar-scrolled) {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.vd-navbar-glass:not(.vd-navbar-scrolled)::before {
+  opacity: 0;
+}
+
+/* Seemore Glass step-21 soft-cap when scroll activates chrome frost.
+   Soft white wash — same translucent frost recipe in light AND dark
+   (never --vd-glass-bg-dark / grey fog). */
+.vd-navbar-glass.vd-navbar-scrolled {
+  --vd-glass-blur: 20px;
+  --vd-glass-saturate: 2.2;
+  --vd-glass-bg-opacity: 0.42;
+  --vd-glass-border-alpha: 0.28;
+
+  background: rgba(255, 255, 255, var(--vd-glass-bg-opacity));
+  border-color: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+  border-bottom-color: rgba(255, 255, 255, var(--vd-glass-border-alpha));
+  box-shadow:
+    var(--vd-navbar-glass-elevation),
+    inset 1px 1px 0 rgba(255, 255, 255, var(--vd-navbar-glass-specular)),
+    inset 0 0 5px
+      rgba(255, 255, 255, calc(var(--vd-navbar-glass-specular) * 0.65));
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+}
+
+/*
+ * Dark: liquid glass like light — blur + thin specular only. A white wash at
+ * ~0.2+ reads as grey fog over charcoal; keep fill near-transparent so content
+ * behind the bar stays crisp.
+ */
+[data-theme="dark"] .vd-navbar-glass.vd-navbar-scrolled {
+  --vd-glass-bg-opacity: 0.08;
+  --vd-glass-border-alpha: 0.22;
+  --vd-navbar-glass-specular: 0.28;
+  --vd-glass-blur: 14px;
+  --vd-glass-saturate: 1.35;
+  --vd-navbar-glass-elevation:
+    0 2px 10px rgba(0, 0, 0, 0.08),
+    0 0 12px rgba(0, 0, 0, 0.04);
+  /* Literal alphas — avoid var()-in-rgba losing to the light scrolled wash */
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  /* Thin rim only — heavy inset wash reads as grey fog on charcoal */
+  box-shadow:
+    var(--vd-navbar-glass-elevation),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+}
+
+/* Hide ::before specular sheet in dark — stacked wash caused grey capsules */
+[data-theme="dark"] .vd-navbar-glass.vd-navbar-scrolled::before {
+  opacity: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .vd-navbar-glass.vd-navbar-scrolled {
+    --vd-glass-bg-opacity: 0.08;
+    --vd-glass-border-alpha: 0.22;
+    --vd-navbar-glass-specular: 0.28;
+    --vd-glass-blur: 14px;
+    --vd-glass-saturate: 1.35;
+    --vd-navbar-glass-elevation:
+      0 2px 10px rgba(0, 0, 0, 0.08),
+      0 0 12px rgba(0, 0, 0, 0.04);
+
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      var(--vd-navbar-glass-elevation),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+      saturate(var(--vd-glass-saturate));
+  }
+
+  :root:not([data-theme="light"]) .vd-navbar-glass.vd-navbar-scrolled::before {
+    opacity: 0;
+  }
+}
+
+/* Opt-in floating capsule — Fibonacci inset from viewport edges */
+.vd-navbar-float {
+  /* Optical vertical centering inside the capsule (slightly less top pad) */
+  padding-top: 0.65rem;
+  padding-bottom: 0.85rem;
+}
+
+.vd-navbar-float.vd-navbar-fixed,
+.vd-navbar-float.vd-navbar-fixed-top,
+.vd-navbar-float.vd-navbar-sticky {
+  top: var(--vd-navbar-float-inset);
+  right: var(--vd-navbar-float-inset);
+  left: var(--vd-navbar-float-inset);
+  width: auto;
+  max-width: calc(100% - (2 * var(--vd-navbar-float-inset)));
+  border-radius: var(--vd-navbar-float-radius);
+  border: 1px solid transparent;
+  border-bottom-width: 1px;
+}
+
+.vd-navbar-float.vd-navbar-glass.vd-navbar-scrolled {
+  border-color: rgba(255, 255, 255, var(--vd-glass-border-alpha, 0.28));
+  /* Full perimeter edge (not only bottom) for the floating capsule */
+  border-bottom-color: rgba(255, 255, 255, var(--vd-glass-border-alpha, 0.28));
+}
+
+[data-theme="dark"] .vd-navbar-float.vd-navbar-glass.vd-navbar-scrolled {
+  border-color: rgba(255, 255, 255, 0.22);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])
+    .vd-navbar-float.vd-navbar-glass.vd-navbar-scrolled {
+    border-color: rgba(255, 255, 255, 0.22);
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.vd-navbar-fixed.vd-navbar-float ~ *,
+.vd-navbar-fixed-top.vd-navbar-float ~ * {
+  padding-top: calc(
+    var(--vd-navbar-height) + (2 * var(--vd-navbar-float-inset))
+  );
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vd-navbar-glass,
+  .vd-navbar-glass.vd-navbar-scrolled {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--vd-bg-primary) !important;
+    border-color: var(--vd-border-color);
+    box-shadow: var(--vd-shadow-md);
+  }
+
+  .vd-navbar-glass::before {
+    display: none;
+  }
+}
+
+/* Navbar Container - matches .vd-container-responsive breakpoints for alignment with page content */
+.vd-navbar-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--vd-navbar-height);
+  max-width: var(--vd-container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--vd-container-padding);
+  padding-right: var(--vd-container-padding);
+}
+
+@media (min-width: 1200px) {
+  .vd-navbar-container {
+    max-width: var(--vd-container-xl);
+  }
+}
+
+@media (min-width: 1400px) {
+  .vd-navbar-container {
+    max-width: var(--vd-container-2xl);
+  }
+}
+
+/* Navbar Brand */
+.vd-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1rem 0 0;
+  padding: 0;
+  font-size: var(--vd-navbar-brand-font-size);
+  font-weight: var(--vd-font-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--vd-navbar-text-color);
+  text-decoration: none;
+  transition: color var(--vd-duration-233) var(--vd-ease-out);
+}
+
+.vd-navbar-brand a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: inherit;
+}
+
+.vd-navbar-brand:hover,
+.vd-navbar-brand:focus {
+  color: var(--vd-navbar-link-hover-color);
+  text-decoration: none;
+}
+
+.vd-navbar-brand img {
+  height: 2rem;
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+/* Navbar Navigation */
+.vd-navbar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+  gap: 0;
+}
+
+/* Kill typography.css `li { margin-bottom: 0.25em }` — leftover bottom
+   margin inflates the flex row and makes desktop links sit high. */
+.vd-navbar-nav > li {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.vd-navbar-nav .vd-nav-link {
+  padding: 0.5rem 1rem;
+  color: var(--vd-navbar-link-color);
+  text-decoration: none;
+  transition: color var(--vd-duration-233) var(--vd-ease-out), background-color var(--vd-duration-233) var(--vd-ease-out);
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.vd-navbar-nav .vd-nav-link:hover,
+.vd-navbar-nav .vd-nav-link:focus {
+  color: var(--vd-navbar-link-hover-color);
+  text-decoration: none;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.vd-navbar-nav .vd-nav-link:focus-visible {
+  outline: 2px solid var(--vd-color-primary);
+  outline-offset: 2px;
+}
+
+.vd-navbar-nav .vd-nav-link.active {
+  color: var(--vd-navbar-link-active-color);
+  font-weight: var(--vd-font-weight-semibold);
+}
+
+/* Navbar Toggle (Hamburger Menu) */
+.vd-navbar-toggle,
+.vd-navbar-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.vd-navbar-toggle span,
+.vd-navbar-burger span {
+  width: 2rem;
+  height: 2px;
+  background-color: var(--vd-navbar-text-color);
+  border-radius: 10px;
+  transition: all var(--vd-duration-377) var(--vd-ease-in-out);
+  transform-origin: center;
+}
+
+.vd-navbar-toggle.is-active span:nth-child(1),
+.vd-navbar-burger.is-active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.vd-navbar-toggle.is-active span:nth-child(2),
+.vd-navbar-burger.is-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.vd-navbar-toggle.is-active span:nth-child(3),
+.vd-navbar-burger.is-active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Mobile Menu */
+.vd-navbar-menu {
+  display: flex;
+  flex-basis: 100%;
+  flex-grow: 1;
+  align-items: center;
+}
+
+.vd-navbar-menu.is-open {
+  display: flex;
+}
+
+/* Navbar Actions */
+.vd-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Mobile Menu Overlay */
+.vd-navbar-overlay {
+  display: block;
+  visibility: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--vd-navbar-mobile-overlay-bg);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--vd-duration-233) var(--vd-ease-in),
+              visibility 0s linear var(--vd-duration-233);
+}
+
+.vd-navbar-overlay.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--vd-duration-377) var(--vd-ease-out),
+              visibility 0s;
+}
+
+/* Navbar Variants - Dark */
+.vd-navbar-dark {
+  background-color: var(--vd-navbar-bg-dark);
+  color: var(--vd-navbar-text-color-dark);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.vd-navbar-dark .vd-navbar-brand {
+  color: var(--vd-navbar-text-color-dark);
+}
+
+.vd-navbar-dark .vd-navbar-brand:hover,
+.vd-navbar-dark .vd-navbar-brand:focus {
+  color: var(--vd-color-primary-light);
+}
+
+.vd-navbar-dark .vd-navbar-nav .vd-nav-link {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.vd-navbar-dark .vd-navbar-nav .vd-nav-link:hover,
+.vd-navbar-dark .vd-navbar-nav .vd-nav-link:focus {
+  color: var(--vd-color-primary-light);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.vd-navbar-dark .vd-navbar-nav .vd-nav-link.active {
+  color: var(--vd-color-primary-light);
+}
+
+.vd-navbar-dark .vd-navbar-toggle span,
+.vd-navbar-dark .vd-navbar-burger span {
+  background-color: var(--vd-navbar-text-color-dark);
+}
+
+/* Navbar Variants - Transparent */
+.vd-navbar-transparent {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.vd-navbar-transparent.vd-navbar-scrolled {
+  background-color: var(--vd-navbar-bg);
+  border-bottom: 1px solid var(--vd-navbar-border-color);
+}
+
+.vd-navbar-transparent.vd-navbar-dark.vd-navbar-scrolled {
+  background-color: var(--vd-navbar-bg-dark);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Navbar Positioning - Fixed Top */
+.vd-navbar-fixed,
+.vd-navbar-fixed-top {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: var(--vd-shadow-sm);
+}
+
+.vd-navbar-fixed ~ *,
+.vd-navbar-fixed-top ~ * {
+  padding-top: var(--vd-navbar-height);
+}
+
+/* Navbar Positioning - Fixed Bottom */
+.vd-navbar-fixed-bottom {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.vd-navbar-fixed-bottom ~ * {
+  padding-bottom: var(--vd-navbar-height);
+}
+
+/* Navbar Positioning - Sticky */
+.vd-navbar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--vd-shadow-sm);
+}
+
+/* Navbar Dropdown */
+.vd-navbar-dropdown {
+  position: relative;
+}
+
+.vd-navbar-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 200px;
+  padding: 0.5rem 0;
+  margin: 0.125rem 0 0;
+  background-color: var(--vd-color-white);
+  border: 1px solid var(--vd-navbar-border-color);
+  border-radius: var(--vd-btn-border-radius);
+  box-shadow: var(--vd-shadow-md);
+  list-style: none;
+}
+
+.vd-navbar-dropdown-menu.is-open {
+  display: block;
+}
+
+.vd-navbar-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  clear: both;
+  font-weight: var(--vd-font-weight-normal);
+  color: var(--vd-navbar-link-color);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  transition: background-color var(--vd-duration-233) var(--vd-ease-out), color var(--vd-duration-233) var(--vd-ease-out);
+}
+
+.vd-navbar-dropdown-item:hover,
+.vd-navbar-dropdown-item:focus {
+  color: var(--vd-navbar-link-hover-color);
+  background-color: var(--vd-bg-secondary);
+  text-decoration: none;
+}
+
+.vd-navbar-dropdown-item.active {
+  color: var(--vd-navbar-link-active-color);
+  background-color: var(--vd-color-primary-alpha-10);
+}
+
+.vd-navbar-dark .vd-navbar-dropdown-menu {
+  background-color: var(--vd-navbar-bg-dark);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.vd-navbar-dark .vd-navbar-dropdown-item {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.vd-navbar-dark .vd-navbar-dropdown-item:hover,
+.vd-navbar-dark .vd-navbar-dropdown-item:focus {
+  color: var(--vd-color-primary-light);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Desktop Layout */
+@media (min-width: 992px) {
+  .vd-navbar-container {
+    position: relative;
+  }
+
+  .vd-navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 0.5rem var(--vd-navbar-nav-gap);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  .vd-navbar-nav .vd-nav-link {
+    padding: 0.5rem 0;
+    background-color: transparent;
+  }
+
+  .vd-navbar-nav .vd-nav-link:hover,
+  .vd-navbar-nav .vd-nav-link:focus {
+    background-color: transparent;
+  }
+
+  .vd-navbar-toggle,
+  .vd-navbar-burger {
+    display: none;
+  }
+
+  .vd-navbar-menu {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .vd-navbar-actions {
+    margin-left: var(--vd-navbar-actions-gap);
+  }
+
+  .vd-navbar-dropdown-menu {
+    margin-top: 0.5rem;
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 991.98px) {
+  .vd-navbar-toggle,
+  .vd-navbar-burger {
+    display: flex;
+  }
+  
+  .vd-navbar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 0 100%);
+    width: var(--vd-navbar-mobile-menu-width);
+    height: 100vh;
+    background-color: var(--vd-navbar-mobile-menu-bg);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 4rem 1.5rem 1.5rem;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    transition: clip-path var(--vd-duration-233) var(--vd-ease-in),
+                visibility 0s linear var(--vd-duration-233);
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .vd-navbar-glass .vd-navbar-menu {
+    background: var(--vd-glass-bg-light);
+    border-left: 1px solid var(--vd-glass-border-light);
+    backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  }
+  
+  .vd-navbar-menu.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: inset(0);
+    transition: clip-path var(--vd-duration-377) var(--vd-ease-out),
+                visibility 0s;
+  }
+  
+  .vd-navbar-dark .vd-navbar-menu {
+    background-color: var(--vd-navbar-mobile-menu-bg-dark);
+  }
+  
+  .vd-navbar-nav {
+    width: 100%;
+    gap: 0;
+  }
+  
+  .vd-navbar-nav .vd-nav-link {
+    width: 100%;
+    padding: 1rem;
+    border-bottom: 1px solid var(--vd-navbar-border-color);
+  }
+  
+  .vd-navbar-nav .vd-nav-link:last-child {
+    border-bottom: none;
+  }
+  
+  .vd-navbar-dark .vd-navbar-nav .vd-nav-link {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .vd-navbar-dropdown-menu {
+    position: static;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background-color: var(--vd-bg-secondary);
+  }
+  
+  .vd-navbar-dark .vd-navbar-dropdown-menu {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  
+  .vd-navbar-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--vd-navbar-border-color);
+    width: 100%;
+  }
+  
+  .vd-navbar-dark .vd-navbar-actions {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Navbar Utilities */
+.vd-navbar-expand {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+
+.vd-navbar-expand .vd-navbar-nav {
+  flex-direction: row;
+}
+
+.vd-navbar-expand .vd-navbar-toggle {
+  display: none;
+}
+
+/* Body Scroll Lock - class-based to avoid conflicts with modals */
+.body-navbar-open {
+  overflow: hidden;
+}
+

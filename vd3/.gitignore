@@ -1,0 +1,33 @@
+node_modules/
+dist/
+css/core/generated/
+src/theme/generated/
+*.tsbuildinfo
+.DS_Store
+*.log
+.vite
+coverage/
+playwright-report/
+test-results/
+.kilo/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Package archives and local caches
+.pnpm-store/
+.npm/
+.cache/
+vanduo-oss-vd3-*.tgz
+
+# Browser and local tool output
+blob-report/
+.playwright-mcp/
+
+# Editor temporary files
+.idea/
+*.swp
+*.swo

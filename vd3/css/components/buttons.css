@@ -1,0 +1,1029 @@
+/**
+ * Vanduo Framework - Buttons
+ * Button component with variants, sizes, and states
+ */
+
+:root {
+  /* Button Padding (Fibonacci pairs: x/y ratio ~ phi)
+   * sm:  13px/8px  = 1.625 ~ phi
+   * base: 21px/13px = 1.615 ~ phi
+   * lg:  34px/21px = 1.619 ~ phi */
+  --vd-btn-padding-x-sm: 0.8125rem;
+  /* 13px - fib */
+  --vd-btn-padding-y-sm: 0.5rem;
+  /* 8px  - fib */
+  --vd-btn-padding-x: 1.3125rem;
+  /* 21px - fib */
+  --vd-btn-padding-y: 0.8125rem;
+  /* 13px - fib */
+  --vd-btn-padding-x-lg: 2.125rem;
+  /* 34px - fib */
+  --vd-btn-padding-y-lg: 1.3125rem;
+  /* 21px - fib */
+
+  /* Button Font Sizes */
+  --vd-btn-font-size-sm: var(--vd-font-size-sm);
+  --vd-btn-font-size: var(--vd-font-size-base);
+  --vd-btn-font-size-lg: var(--vd-font-size-lg);
+
+  /* Button Border Radius (Fibonacci) */
+  --vd-btn-border-radius: var(--vd-radius-fib-5);
+  /* 5px */
+  --vd-btn-border-radius-sm: var(--vd-radius-fib-3);
+  /* 3px */
+  --vd-btn-border-radius-lg: var(--vd-radius-fib-8);
+  /* 8px */
+
+  /* Button Transitions */
+  --vd-btn-transition: all var(--vd-duration-233) var(--vd-ease-in-out);
+
+  /* Button Ring (opt-in .vd-btn-ring; Fibonacci gaps, constant stroke).
+   * The stroke is px, not rem, matching --vd-border-width: a hairline is a
+   * physical detail, and browsers floor border widths to whole pixels — under
+   * a root font below 16px a rem stroke would silently collapse to 1px. */
+  --vd-btn-ring-width: 2px;
+  --vd-btn-ring-gap: 0.25rem;
+  /* 4px - fib */
+  --vd-btn-ring-gap-sm: 0.125rem;
+  /* 2px - fib */
+  --vd-btn-ring-gap-lg: 0.375rem;
+  /* 6px - fib */
+  --vd-btn-ring-color: currentcolor;
+}
+
+/* Base Button */
+.vd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: var(--vd-btn-padding-y) var(--vd-btn-padding-x);
+  font-family: var(--vd-font-family-sans);
+  font-size: var(--vd-btn-font-size);
+  font-weight: var(--vd-font-weight-medium);
+  line-height: var(--vd-line-height-normal);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: var(--vd-btn-border-radius);
+  transition: var(--vd-btn-transition);
+  background-color: transparent;
+  color: var(--vd-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Button spacing when adjacent */
+.vd-btn + .vd-btn {
+  margin-left: 0.5rem;
+}
+
+/* A block/full button after an inline sibling must not inherit the adjacency
+ * gap: a 100% width would overflow and shift +0.5rem to the right. */
+.vd-btn + .vd-btn-block,
+.vd-btn + .vd-btn-full {
+  margin-left: 0;
+}
+
+/* Reset margin for vertical groups */
+.vd-btn-group-vertical > .vd-btn + .vd-btn {
+  margin-left: 0;
+  margin-top: -1px;
+}
+
+/* Reset bottom margin in flush contexts */
+.vd-modal-footer .vd-btn,
+.vd-card-footer .vd-btn {
+  margin-bottom: 0;
+}
+
+.vd-btn:focus-visible {
+  outline: 2px solid var(--vd-color-primary);
+  outline-offset: 2px;
+}
+
+.vd-btn:disabled,
+.vd-btn.disabled,
+.vd-btn.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Toggle/selected state for a bare .vd-btn (no variant class). Variant rules
+ * below are more specific and refine this per variant. */
+.vd-btn.is-active,
+.vd-btn[aria-pressed="true"] {
+  background-color: var(--vd-bg-secondary);
+  color: var(--vd-text-primary);
+}
+
+/* Button Variants - Primary */
+.vd-btn-primary {
+  background-color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+}
+
+.vd-btn-primary:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary-dark);
+  border-color: var(--vd-color-primary-dark);
+  color: var(--vd-text-on-primary-hover);
+}
+
+.vd-btn-primary:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary-dark);
+  border-color: var(--vd-color-primary-dark);
+  transform: translateY(1px);
+}
+
+.vd-btn-primary.is-active,
+.vd-btn-primary[aria-pressed="true"] {
+  background-color: var(--vd-color-primary-dark);
+  border-color: var(--vd-color-primary-dark);
+  color: var(--vd-text-on-primary-hover);
+}
+
+/* Button Variants - Secondary */
+.vd-btn-secondary {
+  background-color: var(--vd-color-secondary);
+  border-color: var(--vd-color-secondary);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-secondary:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-secondary-dark);
+  border-color: var(--vd-color-secondary-dark);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-secondary:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-secondary-dark);
+  border-color: var(--vd-color-secondary-dark);
+  transform: translateY(1px);
+}
+
+.vd-btn-secondary.is-active,
+.vd-btn-secondary[aria-pressed="true"] {
+  background-color: var(--vd-color-secondary-dark);
+  border-color: var(--vd-color-secondary-dark);
+  color: var(--vd-text-on-status);
+}
+
+/* Button Variants - Success */
+.vd-btn-success {
+  background-color: var(--vd-color-success);
+  border-color: var(--vd-color-success);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-success:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-success-dark);
+  border-color: var(--vd-color-success-dark);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-success:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-success-dark);
+  border-color: var(--vd-color-success-dark);
+  transform: translateY(1px);
+}
+
+.vd-btn-success.is-active,
+.vd-btn-success[aria-pressed="true"] {
+  background-color: var(--vd-color-success-dark);
+  border-color: var(--vd-color-success-dark);
+  color: var(--vd-text-on-status);
+}
+
+/* Button Variants - Warning */
+.vd-btn-warning {
+  background-color: var(--vd-color-warning);
+  border-color: var(--vd-color-warning);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-warning:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-warning-dark);
+  border-color: var(--vd-color-warning-dark);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-warning:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-warning-dark);
+  border-color: var(--vd-color-warning-dark);
+  transform: translateY(1px);
+}
+
+.vd-btn-warning.is-active,
+.vd-btn-warning[aria-pressed="true"] {
+  background-color: var(--vd-color-warning-dark);
+  border-color: var(--vd-color-warning-dark);
+  color: var(--vd-text-on-status);
+}
+
+/* Button Variants - Danger (unified) / Error (alias) */
+.vd-btn-error,
+.vd-btn-danger {
+  background-color: var(--vd-color-error);
+  border-color: var(--vd-color-error);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-error:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-danger:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-error-dark);
+  border-color: var(--vd-color-error-dark);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-error:active:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-danger:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-error-dark);
+  border-color: var(--vd-color-error-dark);
+  transform: translateY(1px);
+}
+
+.vd-btn-error.is-active,
+.vd-btn-error[aria-pressed="true"],
+.vd-btn-danger.is-active,
+.vd-btn-danger[aria-pressed="true"] {
+  background-color: var(--vd-color-error-dark);
+  border-color: var(--vd-color-error-dark);
+  color: var(--vd-text-on-status);
+}
+
+/* Button Variants - Info */
+.vd-btn-info {
+  background-color: var(--vd-color-info);
+  border-color: var(--vd-color-info);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-info:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-info-dark);
+  border-color: var(--vd-color-info-dark);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-info:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-info-dark);
+  border-color: var(--vd-color-info-dark);
+  transform: translateY(1px);
+}
+
+.vd-btn-info.is-active,
+.vd-btn-info[aria-pressed="true"] {
+  background-color: var(--vd-color-info-dark);
+  border-color: var(--vd-color-info-dark);
+  color: var(--vd-text-on-status);
+}
+
+/* Button Variants - Outline (neutral)
+ * A quiet neutral stroke per the documented spec ("Outlined button (neutral
+ * border)"). The common `<VdButton outline>` element carries BOTH this and
+ * `.vd-btn-outline-primary` (placed after, so it wins) and keeps the primary
+ * look; a raw `class="vd-btn vd-btn-outline"` or
+ * `<VdButton outline variant="neutral">` keeps this neutral look. */
+.vd-btn-outline {
+  background-color: transparent;
+  border-color: var(--vd-border-color-dark, var(--vd-border-color));
+  color: var(--vd-text-primary);
+}
+
+.vd-btn-outline:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-bg-secondary);
+  border-color: var(--vd-text-muted);
+  color: var(--vd-text-primary);
+}
+
+.vd-btn-outline:active:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline.is-active,
+.vd-btn-outline[aria-pressed="true"],
+.vd-btn-outline.is-active:hover:not(:disabled):not(.disabled):not(
+    .is-disabled
+  ),
+.vd-btn-outline[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+}
+
+.vd-btn-outline-primary {
+  background-color: transparent;
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-outline-primary:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline-primary.is-active,
+.vd-btn-outline-primary[aria-pressed="true"] {
+  background-color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+}
+
+.vd-btn-outline-secondary {
+  background-color: transparent;
+  border-color: var(--vd-color-secondary);
+  color: var(--vd-text-secondary-accent);
+}
+
+.vd-btn-outline-secondary:hover:not(:disabled):not(.disabled):not(
+    .is-disabled
+  ),
+.vd-btn-outline-secondary.is-active,
+.vd-btn-outline-secondary[aria-pressed="true"] {
+  background-color: var(--vd-color-secondary);
+  border-color: var(--vd-color-secondary);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-outline-success {
+  background-color: transparent;
+  border-color: var(--vd-color-success);
+  color: var(--vd-text-success);
+}
+
+.vd-btn-outline-success:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline-success.is-active,
+.vd-btn-outline-success[aria-pressed="true"] {
+  background-color: var(--vd-color-success);
+  border-color: var(--vd-color-success);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-outline-warning {
+  background-color: transparent;
+  border-color: var(--vd-color-warning);
+  color: var(--vd-text-warning);
+}
+
+.vd-btn-outline-warning:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline-warning.is-active,
+.vd-btn-outline-warning[aria-pressed="true"] {
+  background-color: var(--vd-color-warning);
+  border-color: var(--vd-color-warning);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-outline-error,
+.vd-btn-outline-danger {
+  background-color: transparent;
+  border-color: var(--vd-color-error);
+  color: var(--vd-text-error);
+}
+
+.vd-btn-outline-error:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline-error.is-active,
+.vd-btn-outline-error[aria-pressed="true"],
+.vd-btn-outline-danger:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline-danger.is-active,
+.vd-btn-outline-danger[aria-pressed="true"] {
+  background-color: var(--vd-color-error);
+  border-color: var(--vd-color-error);
+  color: var(--vd-text-on-status);
+}
+
+.vd-btn-outline-info {
+  background-color: transparent;
+  border-color: var(--vd-color-info);
+  color: var(--vd-text-info);
+}
+
+.vd-btn-outline-info:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-outline-info.is-active,
+.vd-btn-outline-info[aria-pressed="true"] {
+  background-color: var(--vd-color-info);
+  border-color: var(--vd-color-info);
+  color: var(--vd-text-on-status);
+}
+
+/* Button Variants - Ghost/Text */
+.vd-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ghost:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary-alpha-10);
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ghost:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary-alpha-20);
+  transform: translateY(1px);
+}
+
+.vd-btn-ghost.is-active,
+.vd-btn-ghost[aria-pressed="true"],
+.vd-btn-ghost.is-active:hover:not(:disabled):not(.disabled):not(
+    .is-disabled
+  ),
+.vd-btn-ghost[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-primary-alpha-20);
+  color: var(--vd-text-accent);
+}
+
+/* Ghost Button Variants */
+.vd-btn-ghost-primary {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ghost-primary:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary-alpha-10);
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ghost-primary:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary-alpha-20);
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ghost-primary.is-active,
+.vd-btn-ghost-primary[aria-pressed="true"],
+.vd-btn-ghost-primary.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-primary[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-primary-alpha-20);
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ghost-secondary {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-secondary-accent);
+}
+
+.vd-btn-ghost-secondary:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-secondary-alpha-10);
+  color: var(--vd-text-secondary-accent);
+}
+
+.vd-btn-ghost-secondary:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-secondary-alpha-20);
+  color: var(--vd-text-secondary-accent);
+}
+
+.vd-btn-ghost-secondary.is-active,
+.vd-btn-ghost-secondary[aria-pressed="true"],
+.vd-btn-ghost-secondary.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-secondary[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-secondary-alpha-20);
+  color: var(--vd-text-secondary-accent);
+}
+
+.vd-btn-ghost-success {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-success);
+}
+
+.vd-btn-ghost-success:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-success-alpha-10);
+  color: var(--vd-text-success);
+}
+
+.vd-btn-ghost-success:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-success-alpha-20);
+  color: var(--vd-text-success);
+}
+
+.vd-btn-ghost-success.is-active,
+.vd-btn-ghost-success[aria-pressed="true"],
+.vd-btn-ghost-success.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-success[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-success-alpha-20);
+  color: var(--vd-text-success);
+}
+
+.vd-btn-ghost-warning {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-warning);
+}
+
+.vd-btn-ghost-warning:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-warning-alpha-10);
+  color: var(--vd-text-warning);
+}
+
+.vd-btn-ghost-warning:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-warning-alpha-20);
+  color: var(--vd-text-warning);
+}
+
+.vd-btn-ghost-warning.is-active,
+.vd-btn-ghost-warning[aria-pressed="true"],
+.vd-btn-ghost-warning.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-warning[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-warning-alpha-20);
+  color: var(--vd-text-warning);
+}
+
+.vd-btn-ghost-error,
+.vd-btn-ghost-danger {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-error);
+}
+
+.vd-btn-ghost-error:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-ghost-danger:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-error-alpha-10);
+  color: var(--vd-text-error);
+}
+
+.vd-btn-ghost-error:active:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-ghost-danger:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-error-alpha-20);
+  color: var(--vd-text-error);
+}
+
+.vd-btn-ghost-error.is-active,
+.vd-btn-ghost-error[aria-pressed="true"],
+.vd-btn-ghost-error.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-error[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-danger.is-active,
+.vd-btn-ghost-danger[aria-pressed="true"],
+.vd-btn-ghost-danger.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-danger[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-error-alpha-20);
+  color: var(--vd-text-error);
+}
+
+.vd-btn-ghost-info {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--vd-text-info);
+}
+
+.vd-btn-ghost-info:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-info-alpha-10);
+  color: var(--vd-text-info);
+}
+
+.vd-btn-ghost-info:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-info-alpha-20);
+  color: var(--vd-text-info);
+}
+
+.vd-btn-ghost-info.is-active,
+.vd-btn-ghost-info[aria-pressed="true"],
+.vd-btn-ghost-info.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-info[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-color-info-alpha-20);
+  color: var(--vd-text-info);
+}
+
+/* Ghost Button with Border (Subtle) */
+.vd-btn-ghost-subtle {
+  background-color: transparent;
+  border: 1px solid var(--vd-border-color);
+  color: var(--vd-text-secondary);
+}
+
+.vd-btn-ghost-subtle:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-gray-0);
+  border-color: var(--vd-gray-4);
+  color: var(--vd-text-primary);
+}
+
+.vd-btn-ghost-subtle:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-gray-1);
+  border-color: var(--vd-gray-5);
+}
+
+.vd-btn-ghost-subtle.is-active,
+.vd-btn-ghost-subtle[aria-pressed="true"],
+.vd-btn-ghost-subtle.is-active:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled),
+.vd-btn-ghost-subtle[aria-pressed="true"]:hover:not(:disabled):not(
+    .disabled
+  ):not(.is-disabled) {
+  background-color: var(--vd-gray-1);
+  border-color: var(--vd-gray-5);
+  color: var(--vd-text-primary);
+}
+
+/* Button Variants - Ink (fat single outline; not .vd-btn-ring).
+   Hover fills black in light and primary in dark. */
+.vd-btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: transparent;
+  border-color: var(--vd-color-primary);
+  border-style: solid;
+  border-width: 2px;
+  color: var(--vd-text-accent);
+}
+
+.vd-btn-ink:hover:not(:disabled):not(.disabled):not(.is-disabled),
+.vd-btn-ink.is-active,
+.vd-btn-ink[aria-pressed="true"] {
+  background-color: var(--vd-color-black);
+  border-color: var(--vd-color-black);
+  color: var(--vd-color-white);
+}
+
+.vd-btn-ink:active:not(:disabled):not(.disabled):not(.is-disabled) {
+  transform: translateY(1px);
+}
+
+[data-theme="dark"]
+  .vd-btn-ink.is-active,
+[data-theme="dark"] .vd-btn-ink[aria-pressed="true"] {
+  background-color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vd-btn-ink.is-active,
+  :root:not([data-theme]) .vd-btn-ink[aria-pressed="true"] {
+    background-color: var(--vd-color-primary);
+    border-color: var(--vd-color-primary);
+    color: var(--vd-text-on-primary);
+  }
+}
+
+[data-theme="dark"]
+  .vd-btn-ink:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+  background-color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])
+    .vd-btn-ink:hover:not(:disabled):not(.disabled):not(.is-disabled) {
+    background-color: var(--vd-color-primary);
+    border-color: var(--vd-color-primary);
+    color: var(--vd-text-on-primary);
+  }
+}
+
+/* Button Sizes - Small */
+.vd-btn-sm {
+  padding: var(--vd-btn-padding-y-sm) var(--vd-btn-padding-x-sm);
+  font-size: var(--vd-btn-font-size-sm);
+  border-radius: var(--vd-btn-border-radius-sm);
+}
+
+/* Button Sizes - Large */
+.vd-btn-lg {
+  padding: var(--vd-btn-padding-y-lg) var(--vd-btn-padding-x-lg);
+  font-size: var(--vd-btn-font-size-lg);
+  border-radius: var(--vd-btn-border-radius-lg);
+}
+
+/* Full Width Button */
+.vd-btn-block,
+.vd-btn-full {
+  display: flex;
+  width: 100%;
+}
+
+/* Icon Button (1:1 Fibonacci squares)
+ * Padding is removed so the glyph can never stretch the box horizontally:
+ * the square tracks the default .vd-btn touch height (42px) at every size. */
+.vd-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  width: 2.625rem;
+  min-width: 2.625rem;
+  /* 42px - fib */
+  height: 2.625rem;
+}
+
+.vd-btn-icon.vd-btn-sm {
+  width: 2.125rem;
+  min-width: 2.125rem;
+  /* 34px - fib */
+  height: 2.125rem;
+}
+
+.vd-btn-icon.vd-btn-lg {
+  width: 3.4375rem;
+  min-width: 3.4375rem;
+  /* 55px - fib */
+  height: 3.4375rem;
+}
+
+/* Circle Modifier — a fully round target. Pair with .vd-btn-icon so the
+ * 1:1 box becomes a circle; without it the base border-radius token stays. */
+.vd-btn-circle {
+  border-radius: 9999px;
+}
+
+/* Icon/label spacing is owned by the flex `gap` on .vd-btn — no sibling
+ * margins, so out-of-flow children (spinner, .vd-visually-hidden) never
+ * contribute phantom gaps. */
+.vd-btn .vd-visually-hidden {
+  position: absolute !important;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0 !important;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ring Modifier — a concentric outer stroke with a transparent gap.
+ * Drawn on ::before because ::after carries the legacy loading spinner, and
+ * left off `outline` so :focus-visible keeps the system-wide focus ring.
+ * The gap is real transparency, so the ring reads correctly on cards, glass
+ * and imagery — a box-shadow ring would need an opaque gap colour. */
+.vd-btn-ring {
+  --vd-btn-ring-offset: calc(var(--vd-btn-ring-gap) + var(--vd-btn-ring-width));
+  --vd-btn-ring-radius: calc(
+    var(--vd-btn-border-radius) + var(--vd-btn-ring-offset)
+  );
+
+  position: relative;
+  margin: var(--vd-btn-ring-offset);
+  margin-bottom: calc(0.5rem + var(--vd-btn-ring-offset));
+}
+
+.vd-btn-ring::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--vd-btn-ring-offset));
+  border: var(--vd-btn-ring-width) solid var(--vd-btn-ring-color);
+  border-radius: var(--vd-btn-ring-radius);
+  pointer-events: none;
+}
+
+/* .vd-btn+.vd-btn outranks .vd-btn-ring and would drop the reserved gap */
+.vd-btn + .vd-btn-ring {
+  margin-left: calc(0.5rem + var(--vd-btn-ring-offset));
+}
+
+.vd-btn-ring.vd-btn-sm {
+  --vd-btn-ring-gap: var(--vd-btn-ring-gap-sm);
+  --vd-btn-ring-radius: calc(
+    var(--vd-btn-border-radius-sm) + var(--vd-btn-ring-offset)
+  );
+}
+
+.vd-btn-ring.vd-btn-lg {
+  --vd-btn-ring-gap: var(--vd-btn-ring-gap-lg);
+  --vd-btn-ring-radius: calc(
+    var(--vd-btn-border-radius-lg) + var(--vd-btn-ring-offset)
+  );
+}
+
+/* Solid variants carry white/black text, so currentcolor would halo them */
+.vd-btn-ring.vd-btn-primary {
+  --vd-btn-ring-color: var(--vd-color-primary);
+}
+
+.vd-btn-ring.vd-btn-secondary {
+  --vd-btn-ring-color: var(--vd-color-secondary);
+}
+
+.vd-btn-ring.vd-btn-success {
+  --vd-btn-ring-color: var(--vd-color-success);
+}
+
+.vd-btn-ring.vd-btn-warning {
+  --vd-btn-ring-color: var(--vd-color-warning);
+}
+
+.vd-btn-ring.vd-btn-error,
+.vd-btn-ring.vd-btn-danger {
+  --vd-btn-ring-color: var(--vd-color-error);
+}
+
+.vd-btn-ring.vd-btn-info {
+  --vd-btn-ring-color: var(--vd-color-info);
+}
+
+.vd-btn-ring:focus-visible {
+  outline-offset: calc(var(--vd-btn-ring-offset) + 2px);
+}
+
+/* Link as Button */
+a.vd-btn {
+  text-decoration: none;
+}
+
+a.vd-btn:hover {
+  text-decoration: none;
+}
+
+/* Loading State */
+.vd-btn.is-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.vd-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1em;
+  height: 1em;
+  margin: -0.5em 0 0 -0.5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spinner 0.6s linear infinite;
+}
+
+.vd-btn-primary.is-loading::after {
+  border-color: var(--vd-text-on-primary);
+  border-right-color: transparent;
+}
+
+.vd-btn-secondary.is-loading::after,
+.vd-btn-success.is-loading::after,
+.vd-btn-error.is-loading::after,
+.vd-btn-danger.is-loading::after,
+.vd-btn-info.is-loading::after,
+.vd-btn-warning.is-loading::after {
+  border-color: var(--vd-text-on-status);
+  border-right-color: transparent;
+}
+
+/* Transparent-fill treatments: .is-loading blanks the label with
+   color: transparent, so currentColor on the ::after spinner is also
+   invisible unless we pin an accent colour (solids already do above). */
+.vd-btn.is-loading::after,
+.vd-btn-outline.is-loading::after,
+.vd-btn-outline-primary.is-loading::after,
+.vd-btn-ghost.is-loading::after,
+.vd-btn-ghost-primary.is-loading::after,
+.vd-btn-ink.is-loading::after {
+  border-color: var(--vd-color-primary);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-secondary.is-loading::after,
+.vd-btn-ghost-secondary.is-loading::after {
+  border-color: var(--vd-color-secondary);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-success.is-loading::after,
+.vd-btn-ghost-success.is-loading::after {
+  border-color: var(--vd-color-success);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-warning.is-loading::after {
+  border-color: var(--vd-color-warning);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-error.is-loading::after,
+.vd-btn-outline-danger.is-loading::after,
+.vd-btn-ghost-error.is-loading::after {
+  border-color: var(--vd-color-error);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-info.is-loading::after {
+  border-color: var(--vd-color-info);
+  border-right-color: transparent;
+}
+
+.vd-btn-ghost-subtle.is-loading::after {
+  border-color: var(--vd-text-muted);
+  border-right-color: transparent;
+}
+
+@keyframes btn-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   @vanduo-oss/vue VdButton spinner (additive; added in 1.6.1)
+   VdButton renders a real `<span class="vd-btn-spinner">` while loading (the
+   button also gets .is-loading). Style the real element and suppress the legacy
+   ::after so only one spinner is shown.
+   ========================================================================== */
+.vd-btn.is-loading:has(.vd-btn-spinner)::after {
+  content: none;
+}
+
+.vd-btn-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1em;
+  height: 1em;
+  margin: -0.5em 0 0 -0.5em;
+  border: 2px solid var(--vd-color-primary);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spinner 0.6s linear infinite;
+}
+
+.vd-btn-primary .vd-btn-spinner {
+  border-color: var(--vd-text-on-primary);
+  border-right-color: transparent;
+}
+
+.vd-btn-secondary .vd-btn-spinner,
+.vd-btn-success .vd-btn-spinner,
+.vd-btn-danger .vd-btn-spinner,
+.vd-btn-error .vd-btn-spinner,
+.vd-btn-info .vd-btn-spinner,
+.vd-btn-warning .vd-btn-spinner {
+  border-color: var(--vd-text-on-status);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-secondary .vd-btn-spinner,
+.vd-btn-ghost-secondary .vd-btn-spinner {
+  border-color: var(--vd-color-secondary);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-success .vd-btn-spinner,
+.vd-btn-ghost-success .vd-btn-spinner {
+  border-color: var(--vd-color-success);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-warning .vd-btn-spinner,
+.vd-btn-ghost-warning .vd-btn-spinner {
+  border-color: var(--vd-color-warning);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-error .vd-btn-spinner,
+.vd-btn-outline-danger .vd-btn-spinner,
+.vd-btn-ghost-error .vd-btn-spinner,
+.vd-btn-ghost-danger .vd-btn-spinner {
+  border-color: var(--vd-color-error);
+  border-right-color: transparent;
+}
+
+.vd-btn-outline-info .vd-btn-spinner,
+.vd-btn-ghost-info .vd-btn-spinner {
+  border-color: var(--vd-color-info);
+  border-right-color: transparent;
+}
+
+.vd-btn-ghost-subtle .vd-btn-spinner {
+  border-color: var(--vd-text-muted);
+  border-right-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-btn-spinner {
+    animation-duration: 1.2s;
+  }
+}
