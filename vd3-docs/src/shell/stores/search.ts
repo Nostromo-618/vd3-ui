@@ -42,7 +42,7 @@ export interface SearchGroup {
   results: SearchResult[];
 }
 
-const INDEX_URL = "/search/search-index.json";
+const INDEX_URL = `${import.meta.env.BASE_URL}search/search-index.json`;
 
 type IndexPayload = { documents?: SearchDocument[] } | SearchDocument[];
 

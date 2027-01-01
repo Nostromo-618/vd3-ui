@@ -1,19 +1,40 @@
-# vd3-ui
+# VD3 UI
 
-Personal portfolio copy of the VD3 UI Vue 3 design system and its documentation site. This repository is the component library plus the docs. It does not include charts or flowchart.
+Personal pet & portfolio workspace for the **VD3 UI** Vue 3 design system (`vd3/`) and its static documentation site (`vd3-docs/`).
 
-## Try it
+**Live docs:** [https://nostromo-618.github.io/vd3-ui/](https://nostromo-618.github.io/vd3-ui/)
+
+## Structure
+
+- `vd3/` — `@vanduo-oss/vd3` Vue 3 component library, composables, CSS, and Fibonacci design tokens (`private: true`, not published to npm).
+- `vd3-docs/` — `vite-ssg` documentation site consuming `vd3/` via `workspace:*`, owning its docs shell (`src/shell/` and `scripts/shell/`) directly.
+
+## Development
+
+Requires Node 26 LTS and pnpm 10.28.2 (`corepack enable`).
 
 ```sh
-git clone https://github.com/nostromo-618/vd3-ui.git
+git clone https://github.com/Nostromo-618/vd3-ui.git
 cd vd3-ui
 pnpm install
-pnpm --filter @vanduo-oss/vd3 build
-pnpm dev
+pnpm run build:lib
+pnpm run dev
 ```
 
-`pnpm dev` serves the docs site. Component imports inside this workspace stay `@vanduo-oss/vd3`. Do not install that name from the npm registry for this copy; clone this repository instead.
+`pnpm run dev` serves the docs site at `http://localhost:5173/`. Component imports inside this workspace stay `@vanduo-oss/vd3` via `workspace:*`.
 
-## GitHub Pages
+## Workspace Commands
 
-Pages is not enabled. When this repository is public, a project site would use base path `/vd3-ui/`. Local development stays on `/`.
+```sh
+pnpm run build:lib    # Build tokens, CSS, JS, and types for vd3/
+pnpm run build:docs   # Prerender vd3-docs/ (set VITE_BASE=/vd3-ui/ for Pages)
+pnpm run build        # Build library and docs
+pnpm run typecheck    # Generate tokens and typecheck both packages
+pnpm run lint         # ESLint across both packages
+pnpm run test         # Vitest unit suites across both packages
+pnpm run check        # Full local verification (build:lib + typecheck + lint + test)
+```
+
+## Deployment
+
+Pushes to `main` run `.github/workflows/ci.yml`, which verifies both packages, builds `vd3-docs/` with `VITE_BASE=/vd3-ui/`, and deploys `vd3-docs/dist` to GitHub Pages.

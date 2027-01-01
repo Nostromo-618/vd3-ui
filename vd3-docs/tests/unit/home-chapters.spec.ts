@@ -22,7 +22,7 @@ const ALL_SURFACES = [
 ];
 
 describe("home chapter story", () => {
-  it("renders all 11 chapters, 14 live surfaces, Fibonacci hues, and zero Phosphor or --vd-oc-* leftovers", () => {
+  it("renders all 9 chapters, 14 live surfaces, Fibonacci hues, and zero Phosphor or --vd-oc-* leftovers", () => {
     const wrapper = mount(Home, {
       global: {
         plugins: [createPinia()],
@@ -37,7 +37,7 @@ describe("home chapter story", () => {
     });
 
     const chapters = wrapper.findAll("[data-home-chapter]");
-    expect(chapters).toHaveLength(11);
+    expect(chapters).toHaveLength(9);
     expect(chapters.map((c) => c.attributes("data-home-chapter"))).toEqual([
       "01",
       "02",
@@ -48,8 +48,6 @@ describe("home chapter story", () => {
       "07",
       "08",
       "09",
-      "10",
-      "11",
     ]);
 
     const surfaceTiles = wrapper

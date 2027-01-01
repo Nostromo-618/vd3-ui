@@ -5,14 +5,19 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -26,7 +31,51 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @vanduo-oss/vd3 typecheck
-      - run: pnpm --filter @vanduo-oss/vd3 build
-      - run: pnpm --filter @vanduo-oss/vd3-docs typecheck
-      - run: pnpm --filter @vanduo-oss/vd3-docs build
+
+      - name: Verify @vanduo-oss/vd3
+        run: |
+          pnpm --filter @vanduo-oss/vd3 build:tokens
+          pnpm --filter @vanduo-oss/vd3 lint
+          pnpm --filter @vanduo-oss/vd3 typecheck
+          pnpm --filter @vanduo-oss/vd3 test
+          pnpm --filter @vanduo-oss/vd3 build
+
+      - name: Verify @vanduo-oss/vd3-docs
+        run: |
+          pnpm --filter @vanduo-oss/vd3-docs lint
+          pnpm --filter @vanduo-oss/vd3-docs typecheck
+          pnpm --filter @vanduo-oss/vd3-docs test
+
+      - name: Build docs for GitHub Pages
+        env:
+          VITE_BASE: /vd3-ui/
+        run: |
+          pnpm --filter @vanduo-oss/vd3-docs build
+          pnpm --filter @vanduo-oss/vd3-docs test:markdown
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: vd3-docs/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

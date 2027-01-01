@@ -9,8 +9,10 @@ const route = useRoute();
 const copied = ref(false);
 let resetTimer: ReturnType<typeof setTimeout> | undefined;
 
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
+
 const mdPath = computed(() =>
-  route.path === "/" ? "/index.md" : `${route.path}.md`,
+  route.path === "/" ? `${basePath}/index.md` : `${basePath}${route.path}.md`,
 );
 
 const pageTitle = computed(

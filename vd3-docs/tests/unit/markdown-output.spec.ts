@@ -14,13 +14,9 @@ describe("agent-readable markdown build output", () => {
       const goldenMd = readFileSync("dist/core/golden-sections.md", "utf8");
       expect(goldenMd).toContain("Golden Sections");
 
-      const chartsMd = readFileSync("dist/canvas/charts.md", "utf8");
-      expect(chartsMd).toContain("Charts");
-
       const llms = readFileSync("dist/llms.txt", "utf8");
       expect(llms).toContain("/components/button.md");
       expect(llms).toContain("/core/golden-sections.md");
-      expect(llms).toContain("/canvas/charts.md");
 
       const llmsFull = readFileSync("dist/llms-full.txt", "utf8");
       expect(llmsFull.length).toBeGreaterThan(buttonMd.length);

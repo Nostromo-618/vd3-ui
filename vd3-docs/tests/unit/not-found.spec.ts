@@ -5,13 +5,13 @@ import { resolve } from "node:path";
 import NotFoundPage from "@/pages/not-found.vue";
 
 describe("not-found.vue", () => {
-  it("references vd3.vanduo.dev and uses only shipped vd3 CSS classes", () => {
+  it("avoids stale vanduo.dev links and uses only shipped vd3 CSS classes", () => {
     const wrapper = mount(NotFoundPage, {
-      global: { stubs: { RouterLink: RouterLinkStub } },
+      global: { stubs: { RouterLink: RouterLinkStub, VdIcon: true } },
     });
 
-    expect(wrapper.text()).toContain("vd3.vanduo.dev");
-    expect(wrapper.text()).not.toMatch(/(?<!vd3\.)vanduo\.dev/);
+    expect(wrapper.text()).toContain("this docs site");
+    expect(wrapper.text()).not.toMatch(/vanduo\.dev/);
 
     const vd3Css = readFileSync(
       resolve(process.cwd(), "node_modules/@vanduo-oss/vd3/dist/vd3.min.css"),

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vanduo.dev/sitemap.xml
+Sitemap: https://nostromo-618.github.io/vd3-ui/sitemap.xml

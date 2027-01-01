@@ -20,7 +20,7 @@ describe('current documentation contract', () => {
   });
 
   it('keeps retired packages out of current installation and runtime files', () => {
-    for (const path of [...pages,'src/main.ts','src/nav.ts','package.json','pnpm-lock.yaml','vite.config.ts']) {
+    for (const path of [...pages,'src/main.ts','src/nav.ts','package.json','../pnpm-lock.yaml','vite.config.ts']) {
       expect(readFileSync(path,'utf8'),path).not.toMatch(/@vanduo-oss\/(?:vdl-cbun|vd3-cbun)|labs\.vanduo\.dev/);
     }
   });

@@ -35,7 +35,6 @@ export const VISUAL_PARITY_EXCLUSIONS: ReadonlySet<string> = new Set<string>([
 export const ROUTES: readonly Route[] = [
   { path: "/", label: "home" },
   { path: "/docs-landing", label: "docs-landing" },
-  { path: "/guides/getting-started", label: "guides" },
   { path: "/about", label: "about" },
   { path: "/changelog", label: "changelog" },
   { path: "/core/color-palette", label: "core-color-palette" },
@@ -83,8 +82,6 @@ export const ROUTES: readonly Route[] = [
   { path: "/components/flow", label: "components-flow" },
   { path: "/interactive/draggable", label: "interactive-draggable" },
   { path: "/interactive/search", label: "interactive-search" },
-  { path: "/canvas/charts", label: "canvas-charts" },
-  { path: "/canvas/flowchart", label: "canvas-flowchart" },
   { path: "/media/image-box", label: "media-image-box" },
   { path: "/guides/getting-started", label: "guides-getting-started" },
   { path: "/guides/first-layout", label: "guides-first-layout" },

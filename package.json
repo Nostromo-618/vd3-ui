@@ -4,8 +4,13 @@
   "description": "Portfolio workspace for the VD3 UI component library and its documentation site.",
   "scripts": {
     "dev": "pnpm --filter @vanduo-oss/vd3-docs dev",
-    "build": "pnpm --filter @vanduo-oss/vd3 build && pnpm --filter @vanduo-oss/vd3-docs build",
-    "typecheck": "pnpm --filter @vanduo-oss/vd3 typecheck && pnpm --filter @vanduo-oss/vd3-docs typecheck"
+    "build:lib": "pnpm --filter @vanduo-oss/vd3 build",
+    "build:docs": "pnpm --filter @vanduo-oss/vd3-docs build",
+    "build": "pnpm run build:lib && pnpm run build:docs",
+    "typecheck": "pnpm --filter @vanduo-oss/vd3 build:tokens && pnpm --filter @vanduo-oss/vd3 typecheck && pnpm --filter @vanduo-oss/vd3-docs typecheck",
+    "lint": "pnpm --filter @vanduo-oss/vd3 lint && pnpm --filter @vanduo-oss/vd3-docs lint",
+    "test": "pnpm --filter @vanduo-oss/vd3 build:tokens && pnpm --filter @vanduo-oss/vd3 test && pnpm --filter @vanduo-oss/vd3-docs test",
+    "check": "pnpm run build:lib && pnpm run typecheck && pnpm run lint && pnpm run test"
   },
   "engines": {
     "node": ">=26",

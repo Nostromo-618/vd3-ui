@@ -1,23 +1,19 @@
-> ⚠️ **Maintenance ending 2027-01-31.** vanduo-oss cannot continue maintaining this project due to lack of time resources. Critical/security fixes only until the final release (2027-01-15 freeze); the repository will be archived on **2027-01-31**. There is no replacement or migration path. See the [pinned announcement issue](https://github.com/vanduo-oss/vd3/issues/44) for details and takeover options.
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/vanduo-oss/vd3/main/assets/vd3-ui-lockup-dark.svg" alt="VD3 UI" width="360">
+  <img src="./assets/vd3-ui-lockup-dark.svg" alt="VD3 UI" width="360">
 </p>
 
 # @vanduo-oss/vd3
 
-<a href="https://snyk.io/?utm_source=open-source&utm_medium=pg-ptr&utm_campaign=ref-2501-osp&utm_content=pg-cta"><img src="https://raw.githubusercontent.com/vanduo-oss/vd3/main/assets/scanned-by-snyk.png" alt="Scanned by Snyk" width="206" height="141"></a>
-
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Vanduo UI for Vue 3: design tokens, CSS, and typed `Vd*` components. Sole peer: `vue >=3.3`. No Pinia.
+VD3 UI for Vue 3: design tokens, CSS, and typed `Vd*` components. Sole peer: `vue >=3.3`. No Pinia.
 
-**Status: 2.0.0.** Long guides live at [vd3.vanduo.dev](https://vd3.vanduo.dev/). Agents use [SKILL.md](./SKILL.md). Release notes are in [CHANGELOG.md](./CHANGELOG.md).
+**Status: 2.0.0** (workspace package inside [`Nostromo-618/vd3-ui`](https://github.com/Nostromo-618/vd3-ui); not published to npm). Live docs and guides live at [nostromo-618.github.io/vd3-ui](https://nostromo-618.github.io/vd3-ui/). Agents use [SKILL.md](./SKILL.md). Release notes are in [CHANGELOG.md](./CHANGELOG.md).
 
-## Install
+## Workspace Build
 
 ```sh
-pnpm add @vanduo-oss/vd3
+pnpm run build:lib
 ```
 
 ## Usage
@@ -54,7 +50,7 @@ Named exports only.
 - **85 components** — 78 `Vd*` components (including the `VdChat*` / `VdMarkdown` AI Chat family) plus 7 layout primitives (`VdBox`, `VdCenter`, `VdCover`, `VdFrame`, `VdInline`, `VdStack`, `VdSwitcher`).
 - **47 composable modules** — the theme & icon-pack API (`setThemeDefaults`, `setPaletteOptions`, `setIconPackOptions`, `useIconPack`, `useThemeBridge`, and `useThemePreference`), motion system (`useMotion`), surface focal drift (`useSurface`), AI chat (`useChat`, `useChatWindow`), plus form (`useSlider`, `useStepper`, `useDatepicker`, `useTimepicker`), overlay, and layout helpers. `sanitizeHtml` is exported too.
 
-Per-component props are in [SKILL.md](./SKILL.md) and the [docs](https://vd3.vanduo.dev/).
+Per-component props are in [SKILL.md](./SKILL.md) and the [docs](https://nostromo-618.github.io/vd3-ui/).
 
 ## Theming and Motion
 
@@ -71,8 +67,6 @@ Filled primary surfaces use `--vd-text-on-primary` and `--vd-text-on-primary-hov
 Browser access is client-guarded (`typeof window`, `onMounted`, `onScopeDispose`). Nothing touches `window`, `document`, `localStorage`, or `matchMedia` during server render. `useThemePreference` seeds from defaults on the server and hydrates from storage on the first client call. Theme preferences and toast queues are module-wide: static SSR shells work, and request-specific mutations are not isolated. A storage prefix is not per-request state.
 
 ## Security
-
-This repo is monitored with [Snyk](https://snyk.io/?utm_source=open-source&utm_medium=pg-ptr&utm_campaign=ref-2501-osp&utm_content=pg-cta).
 
 - Zero runtime dependencies beyond the `vue >=3.3` peer. No Pinia.
 - Hardened `.npmrc`: `ignore-scripts`, `minimum-release-age`, `save-exact`, `strict-peer-dependencies`, `trust-policy=no-downgrade`, `block-exotic-subdeps`, and an explicit `registry`.
